@@ -88,7 +88,7 @@ class UserFeedback_Results {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'trash_responses' ),
-				'permission_callback' => array( $this, 'view_results_permission_check' ),
+				'permission_callback' => array( $this, 'delete_responses_permission_check' ),
 				'args'				  => array(
 					'response_ids' => array(
 						'required'          => true,
@@ -109,7 +109,7 @@ class UserFeedback_Results {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'restore_responses' ),
-				'permission_callback' => array( $this, 'view_results_permission_check' ),
+				'permission_callback' => array( $this, 'delete_responses_permission_check' ),
 				'args'				  => array(
 					'response_ids' => array(
 						'required'          => true,
@@ -130,7 +130,7 @@ class UserFeedback_Results {
 			array(
 				'methods'             => 'DELETE',
 				'callback'            => array( $this, 'delete_responses' ),
-				'permission_callback' => array( $this, 'view_results_permission_check' ),
+				'permission_callback' => array( $this, 'delete_responses_permission_check' ),
 				'args'				  => array(
 					'response_ids' => array(
 						'required'          => true,
@@ -294,7 +294,7 @@ class UserFeedback_Results {
 									'count' => 0,
 								);
 							},
-							array( 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 )
+							array( 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 )
 						);
 						break;
 					case 'star-rating':
@@ -370,13 +370,13 @@ class UserFeedback_Results {
 			$promoters = 0;
 
 			foreach ($responses as $item) {
-				if (!isset($item->answers[0]->value)) {
+				if (!isset($item->answers[0]->value) || !is_numeric($item->answers[0]->value)) {
 					continue;
 				}
 
 				$value = $item->answers[0]->value;
 
-				if ($value >= 1 && $value <= 6) {
+				if ($value >= 0 && $value <= 6) {
 					$detractors++;
 				} elseif ($value >= 7 && $value <= 8) {
 					$passives++;
@@ -413,6 +413,15 @@ class UserFeedback_Results {
 	 */
 	public function view_results_permission_check() {
 		return current_user_can( 'userfeedback_view_results' );
+	}
+
+	/**
+	 * Permission check for the routes that trash, restore or delete responses
+	 *
+	 * @return bool
+	 */
+	public function delete_responses_permission_check() {
+		return current_user_can( 'userfeedback_delete_surveys' );
 	}
 
 	/**
@@ -478,14 +487,24 @@ class UserFeedback_Results {
 	/**
 	 * Validate response ids callback
 	 *
+	 * Every id must exist and belong to the survey named in the route.
+	 *
+	 * @param array           $ids     Response ids.
+	 * @param WP_REST_Request $request Request.
 	 * @return bool
 	 */
-	public function validate_response_ids($ids) {
+	public function validate_response_ids( $ids, $request = null ) {
 		global $wpdb;
+
+		if ( ! is_array( $ids ) || empty( $ids ) || ! $request instanceof WP_REST_Request ) {
+			return false;
+		}
+
 		$table_name   = $wpdb->prefix . 'userfeedback_survey_responses';
 		$placeholders = implode( ', ', array_fill( 0, count( $ids ), '%d' ) );
+		$args         = array_merge( array_values( $ids ), array( absint( $request['id'] ) ) );
 		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is hardcoded safe prefix + known table name.
-		$query  = $wpdb->prepare( "SELECT * FROM {$table_name} WHERE id IN ({$placeholders})", ...$ids );
+		$query  = $wpdb->prepare( "SELECT * FROM {$table_name} WHERE id IN ({$placeholders}) AND survey_id = %d", ...$args );
 		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Prepared via $wpdb->prepare() above; direct query required for IN() validation.
 		$result = $wpdb->get_results( $query ); // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter
 		return count($result) === count($ids);

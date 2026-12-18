@@ -27,7 +27,10 @@ echo "=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=\n\n";
 
 foreach ( $answers as $answer ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Template variable set by caller.
 	echo "\t" . esc_html( $answer['question_title'] ) . "\n\n";
-	echo "\t" . esc_html( $answer['value'] ) . "\n\n";
+	// The value is already escaped when the answer is built; the plain-text send decodes it once.
+	// Keep the answer's line breaks (comment-box extras) as plain-text breaks before the tags go.
+	$userfeedback_plain_value = preg_replace( '#<br\s*/?>|</p>#i', "\n\t", $answer['value'] );
+	echo "\t" . wp_strip_all_tags( $userfeedback_plain_value ) . "\n\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in get_question_answer_html().
 	echo "\t--------\n\n";
 }
 

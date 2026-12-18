@@ -262,10 +262,14 @@ function userfeedback_admin_scripts() {
 		true
 	);
 	wp_enqueue_script( 'userfeedback-admin' );
+	// Outside UserFeedback screens this script only needs the admin URL; the full
+	// object (nonces, admin e-mail) must not reach every wp-admin page and role.
 	wp_localize_script(
 		'userfeedback-admin',
 		'userfeedback',
-		userfeedback_get_common_script_localization_object()
+		userfeedback_screen_is_userfeedback() || ( userfeedback_screen_is_wp_dashboard() && current_user_can( 'userfeedback_view_results' ) )
+			? userfeedback_get_common_script_localization_object()
+			: array( 'admin_url' => admin_url() )
 	);
 
 	// Bail if we're not on a UserFeedback screen or WP dashboard
@@ -459,7 +463,7 @@ function userfeedback_admin_scripts() {
 
 	// ---------------------------------------------------------
 	// -------------- Dashboard Widget scripts ------------------
-	if ( userfeedback_screen_is_wp_dashboard() ) {
+	if ( userfeedback_screen_is_wp_dashboard() && current_user_can( 'userfeedback_view_results' ) ) {
 
 		wp_register_script(
 			'userfeedback-vue-dashboard-widget-script',
@@ -515,7 +519,7 @@ function userfeedback_get_common_script_localization_object() {
 			'admin_url'                 => admin_url(),
 			'settings_url'                 => admin_url('admin.php?page=userfeedback_settings'),
 			'email_summary_preview_url' => admin_url( 'admin.php?userfeedback_email_preview&userfeedback_email_template=summary' ),
-			'admin_email'               => get_option( 'admin_email' ),
+			'admin_email'               => current_user_can( 'userfeedback_create_edit_surveys' ) || current_user_can( 'userfeedback_save_settings' ) ? get_option( 'admin_email' ) : '',
 			'is_pro'                    => userfeedback_is_pro_version(),
 			'is_licensed'               => userfeedback_is_licensed(),
 			'license_type'              => userfeedback_get_license_type(),
@@ -527,6 +531,7 @@ function userfeedback_get_common_script_localization_object() {
 			'uf_assets'                 => plugins_url( '/assets', USERFEEDBACK_PLUGIN_FILE ),
 			'integrations'              => array(),
 			'addons'                    => ! userfeedback_is_pro_version() && ! userfeedback_screen_is_addons() ? array() : ( get_option( 'userfeedback_parsed_addons' ) ?: userfeedback_get_parsed_addons() ),
+			'nps_min_value'             => userfeedback_get_nps_min_value(),
 			'notices'                   => apply_filters( 'userfeedback_vue_notices', array() ),
 			'wp_notices'                => apply_filters( 'userfeedback_vue_wp_notices', array() ),
 			'widget_settings'           => userfeedback_get_frontend_widget_settings(),

@@ -314,6 +314,83 @@ function userfeedback_hide_admin_notices() {
 add_action( 'admin_head', 'userfeedback_hide_admin_notices', 1 );
 
 /**
+ * Messages asking the admin to update addons that are too old for core.
+ *
+ * See userfeedback_get_addon_min_versions().
+ *
+ * @return string[] Escaped HTML, keyed by addon slug.
+ */
+function userfeedback_get_outdated_addon_messages() {
+	if ( ! current_user_can( 'update_plugins' ) ) {
+		return array();
+	}
+
+	$messages = array();
+
+	foreach ( userfeedback_get_outdated_addons() as $slug => $addon ) {
+		$messages[ $slug ] = sprintf(
+			// translators: %1$s is the addon name, %2$s is the version core needs, %3$s is the installed version.
+			esc_html__( 'Please update the UserFeedback %1$s addon to version %2$s or newer. You have version %3$s.', 'userfeedback-lite' ),
+			'<strong>' . esc_html( $addon['name'] ) . '</strong>',
+			esc_html( $addon['version'] ),
+			esc_html( $addon['installed_version'] )
+		) . ' ' . esc_html( $addon['impact'] );
+	}
+
+	return $messages;
+}
+
+/**
+ * Show the outdated-addon notice on admin screens outside UserFeedback.
+ *
+ * UserFeedback's own screens remove admin_notices, so they get the same message
+ * through userfeedback_outdated_addons_vue_wp_notices() instead.
+ *
+ * @return void
+ */
+function userfeedback_outdated_addons_admin_notice() {
+	foreach ( userfeedback_get_outdated_addon_messages() as $message ) {
+		printf(
+			'<div class="notice notice-warning"><p>%1$s <a href="%2$s">%3$s</a></p></div>',
+			$message, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in userfeedback_get_outdated_addon_messages().
+			esc_url( self_admin_url( 'plugins.php' ) ),
+			esc_html__( 'Go to Plugins', 'userfeedback-lite' )
+		);
+	}
+}
+add_action( 'admin_notices', 'userfeedback_outdated_addons_admin_notice' );
+add_action( 'network_admin_notices', 'userfeedback_outdated_addons_admin_notice' );
+
+/**
+ * Show the outdated-addon notice on UserFeedback's own screens.
+ *
+ * Not dismissible: it goes away once the addon is updated.
+ *
+ * @param array $notices Notices for the Vue app.
+ *
+ * @return array
+ */
+function userfeedback_outdated_addons_vue_wp_notices( $notices ) {
+	foreach ( userfeedback_get_outdated_addon_messages() as $slug => $message ) {
+		$notices[] = array(
+			'id'          => 'outdated-addon-' . $slug,
+			'content'     => sprintf(
+				'<p>%1$s</p><p><a href="%2$s" class="button user-feedback-button">%3$s</a></p>',
+				$message,
+				esc_url( self_admin_url( 'plugins.php' ) ),
+				esc_html__( 'Go to Plugins', 'userfeedback-lite' )
+			),
+			'dismissable' => false,
+			'type'        => 'warning',
+		);
+	}
+
+	return $notices;
+}
+// After Lite's own filter, which starts from an empty list.
+add_filter( 'userfeedback_vue_wp_notices', 'userfeedback_outdated_addons_vue_wp_notices', 20 );
+
+/**
  * Add a link to the settings page to the plugins list
  *
  * @param array $links array of links for the plugins, adapted when the current plugin is found.

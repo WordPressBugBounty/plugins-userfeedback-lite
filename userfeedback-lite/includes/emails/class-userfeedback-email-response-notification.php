@@ -322,21 +322,21 @@ class UserFeedback_Email_Response_Notification {
 
 		$raw_value = $found_answer->value;
 
-		// If answer is null, the question was skipped...
-		if ( empty( $raw_value ) ) {
+		// If answer is null, the question was skipped. Not empty(): an NPS score of 0 is an answer.
+		if ( null === $raw_value || '' === $raw_value || array() === $raw_value ) {
 			return $skipped_content;
 		};
-		$value = $raw_value;
+		// Visitor-supplied: escape before it is wrapped in the template's own markup.
+		$value = esc_html( is_array( $raw_value ) ? implode( ', ', $raw_value ) : $raw_value );
 
 		if ( $question->type === 'email' ) {
 			$value = sprintf(
-				'<a href="mailto:%1$s">%1$s</a>',
-				$raw_value
+				'<a href="mailto:%1$s">%2$s</a>',
+				esc_attr( is_string( $raw_value ) ? $raw_value : '' ),
+				$value
 			);
 		} elseif ( $question->type === 'nps' ) {
 			$value = $value . '<small>/10</small>';
-		} elseif ( $question->type === 'checkbox' ) {
-			$value = implode( ', ', $value );
 		} elseif ( $question->type === 'star-rating' ) {
 			// translators: %s is the number of stars.
 			$value = sprintf( __( '%s stars', 'userfeedback-lite' ), $value );
@@ -347,8 +347,8 @@ class UserFeedback_Email_Response_Notification {
 			foreach ( $found_answer->extra as $attr => $extra_value ) {
 				$value .= sprintf(
 					'<br/><p>- %s: <i>%s</i></p>',
-					$attr,
-					$extra_value
+					esc_html( $attr ),
+					esc_html( $extra_value )
 				);
 			}
 		}

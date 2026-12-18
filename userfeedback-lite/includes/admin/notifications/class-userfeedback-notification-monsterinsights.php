@@ -44,6 +44,10 @@ class UserFeedback_Notification_MonsterInsights extends UserFeedback_Notificatio
 	 */
 	public function perform_action_install_monsterinsights() {
 		if ( ! UserFeedback_MonsterInsights_Integration::is_installed() ) {
+			if ( ! current_user_can( 'install_plugins' ) ) {
+				return array( 'success' => false );
+			}
+
 			// Dismiss this notification
 			UserFeedback()->notifications->dismiss_notification_by_id( $this->id );
 
@@ -53,6 +57,10 @@ class UserFeedback_Notification_MonsterInsights extends UserFeedback_Notificatio
 			);
 
 		} elseif ( ! UserFeedback_MonsterInsights_Integration::is_active() ) {
+			if ( ! current_user_can( 'activate_plugins' ) ) {
+				return array( 'success' => false );
+			}
+
 			$slug = UserFeedback_MonsterInsights_Integration::is_pro()
 				? 'google-analytics-premium/googleanalytics-premium.php'
 				: 'google-analytics-for-wordpress/googleanalytics.php';

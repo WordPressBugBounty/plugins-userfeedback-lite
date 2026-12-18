@@ -58,9 +58,18 @@ class UserFeedback_Wp_Smtp_Integration extends UserFeedback_Plugin_Integration {
 	}
 
 	/**
+	 * Return the basename of the version that is actually on disk, so the
+	 * activation request targets the installed plugin (Lite or Pro).
+	 *
 	 * @inheritdoc
 	 */
 	public function get_basename() {
+		foreach ( self::$slugs as $slug ) {
+			if ( userfeedback_is_plugin_installed( $slug ) ) {
+				return $slug;
+			}
+		}
+
 		return 'wp-mail-smtp/wp_mail_smtp.php';
 	}
 }

@@ -52,11 +52,18 @@ function userfeedback_ajax_vue_remove_notice() {
 	// Run a security check first.
 	check_ajax_referer( 'uf-admin-nonce', 'nonce' );
 
+	if ( ! current_user_can( 'userfeedback_create_edit_surveys' ) && ! current_user_can( 'userfeedback_save_settings' ) ) {
+		wp_send_json( false, 403 );
+	}
+
 	// Deactivate the notice
 	$post_data = $_POST;
-	if ( isset( $post_data['notice_id'] ) ) {
-		$key = userfeedback_get_notice_hide_opt_prefix() . $post_data['notice_id'];
-		update_option( $key, time() );
+	if ( isset( $post_data['notice_id'] ) && is_string( $post_data['notice_id'] ) && '' !== sanitize_key( $post_data['notice_id'] ) ) {
+		$key = userfeedback_get_notice_hide_opt_prefix() . sanitize_key( $post_data['notice_id'] );
+		// Survey editors hide a notice for themselves; only settings managers set the site-wide flag.
+		if ( current_user_can( 'userfeedback_save_settings' ) ) {
+			update_option( $key, time(), false );
+		}
 		update_user_meta( get_current_user_id(), $key, time() );
 
 		// Return true
@@ -73,12 +80,19 @@ function userfeedback_ajax_vue_remove_wp_notice() {
 	// Run a security check first.
 	check_ajax_referer( 'uf-admin-nonce', 'nonce' );
 
+	if ( ! current_user_can( 'userfeedback_create_edit_surveys' ) && ! current_user_can( 'userfeedback_save_settings' ) ) {
+		wp_send_json( false, 403 );
+	}
+
 	// Deactivate the notice
 	$post_data = $_POST;
 	
-	if ( isset( $post_data['notice_id'] ) ) {
-		$key = userfeedback_get_wp_notice_hide_opt_prefix() . $post_data['notice_id'];
-		update_option( $key, time() );
+	if ( isset( $post_data['notice_id'] ) && is_string( $post_data['notice_id'] ) && '' !== sanitize_key( $post_data['notice_id'] ) ) {
+		$key = userfeedback_get_wp_notice_hide_opt_prefix() . sanitize_key( $post_data['notice_id'] );
+		// Survey editors hide a notice for themselves; only settings managers set the site-wide flag.
+		if ( current_user_can( 'userfeedback_save_settings' ) ) {
+			update_option( $key, time(), false );
+		}
 		update_user_meta( get_current_user_id(), $key, time() );
 
 		// Return true
@@ -99,6 +113,9 @@ add_action( 'wp_ajax_userfeedback_ajax_vue_remove_wp_notice', 'userfeedback_ajax
  */
 function userfeedback_complete_onboarding() {
 	check_ajax_referer( 'uf-admin-nonce', 'nonce' );
+	if ( ! current_user_can( 'userfeedback_save_settings' ) ) {
+		wp_send_json( false, 403 );
+	}
 	// Set this option to prevent WP Forms setup from showing up after the wizard completes.
 	update_option( 'wpforms_activation_redirect', true );
 	delete_transient( 'wp_mail_smtp_activation_redirect' );
@@ -113,6 +130,9 @@ add_action( 'wp_ajax_userfeedback_vue_onboarding_complete', 'userfeedback_comple
 
 function userfeedback_onboarding_drop_opt_in() {
 	check_ajax_referer( 'uf-admin-nonce', 'nonce' );
+	if ( ! current_user_can( 'userfeedback_save_settings' ) ) {
+		wp_send_json( false, 403 );
+	}
 	$post_data = $_POST;
 	// Drip register
 	$email = sanitize_email( $post_data['email'] );
@@ -174,6 +194,9 @@ add_action( 'wp_ajax_userfeedback_vue_onboarding_step', 'userfeedback_vue_onboar
  * @return void
  */
 function userfeedback_validate_settings_blurb() {
+	if ( ! current_user_can( 'userfeedback_create_edit_surveys' ) && ! current_user_can( 'userfeedback_save_settings' ) ) {
+		wp_send_json( false, 403 );
+	}
 	$return = get_user_meta( get_current_user_id(), 'userfeedback-dismiss-settings-blurb', true );
 	wp_send_json( $return );
 }
@@ -185,6 +208,10 @@ add_action( 'wp_ajax_userfeedback_validate_settings_blurb', 'userfeedback_valida
  * @return void
  */
 function userfeedback_dismiss_settings_blurb() {
+	check_ajax_referer( 'uf-admin-nonce', 'nonce' );
+	if ( ! current_user_can( 'userfeedback_create_edit_surveys' ) && ! current_user_can( 'userfeedback_save_settings' ) ) {
+		wp_send_json( false, 403 );
+	}
 	update_user_meta( get_current_user_id(), 'userfeedback-dismiss-settings-blurb', true );
 	wp_send_json( true );
 }

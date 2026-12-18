@@ -66,7 +66,7 @@ class UserFeedback_Surveys {
 
 		register_rest_route(
 			'userfeedback/v1',
-			'/surveys/(?P<id>\w+)',
+			'/surveys/(?P<id>\d+)',
 			array(
 				'methods'             => 'GET',
 				'callback'            => array( $this, 'get_survey' ),
@@ -136,7 +136,7 @@ class UserFeedback_Surveys {
 
 		register_rest_route(
 			'userfeedback/v1',
-			'/surveys/(?P<id>\w+)/duplicate',
+			'/surveys/(?P<id>\d+)/duplicate',
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'duplicate_survey' ),
@@ -426,6 +426,7 @@ class UserFeedback_Surveys {
 
 		$params = $request->get_params();
 		$params = apply_filters('userfeedback_save_survey_params', $params, $survey_id);
+		$params = userfeedback_sanitize_survey_params( $params );
 		$survey_count = UserFeedback_Survey::count();
 
 		if(isset($params['title']) && 'First Survey' === $params['title'] && $survey_count > 0) {
@@ -477,6 +478,11 @@ class UserFeedback_Surveys {
 
 		$survey_id = $data['id'];
 		$survey    = UserFeedback_Survey::find( $survey_id );
+
+		// An unknown id would otherwise create an empty "Copy of" draft.
+		if ( ! $survey ) {
+			return new WP_REST_Response( null, 404 );
+		}
 
 		// Save as new survey, return new one's id
 		unset( $survey->id );

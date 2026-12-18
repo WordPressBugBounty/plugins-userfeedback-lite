@@ -308,13 +308,16 @@ class UserFeedback_Frontend
 			}
 		}
 
-		if ( ! empty( $request_params['page_submitted'] ) ) {
-			if ( ! empty( $request_params['page_submitted']['id'] ) ) {
-				$request_params['page_submitted']['id'] = intval( $request_params['page_submitted']['id'] );
-			}
-			if ( ! empty( $request_params['page_submitted']['name'] ) ) {
-				$request_params['page_submitted']['name'] = sanitize_text_field( $request_params['page_submitted']['name'] );
-			}
+		if ( isset( $request_params['page_submitted'] ) ) {
+			// Accept only the shape the widget sends; anything else would break every later read.
+			$page_submitted = is_array( $request_params['page_submitted'] ) ? $request_params['page_submitted'] : array();
+
+			$request_params['page_submitted'] = array(
+				'id'    => isset( $page_submitted['id'] ) && is_scalar( $page_submitted['id'] ) ? intval( $page_submitted['id'] ) : 0,
+				'name'  => isset( $page_submitted['name'] ) && is_string( $page_submitted['name'] ) ? sanitize_text_field( $page_submitted['name'] ) : '',
+				'link'  => isset( $page_submitted['link'] ) && is_string( $page_submitted['link'] ) ? esc_url_raw( $page_submitted['link'] ) : '',
+				'title' => isset( $page_submitted['title'] ) && is_string( $page_submitted['title'] ) ? sanitize_text_field( $page_submitted['title'] ) : '',
+			);
 		}
 
 		$response_id = UserFeedback_Response::create(
@@ -394,15 +397,25 @@ class UserFeedback_Frontend
 		);
 
 		// For icon-choice question type, we need to extract the svg markup and send to frontend to render
+		$svg_base_dir = realpath(plugin_dir_path(USERFEEDBACK_PLUGIN_FILE) . 'assets/vue/icon-choices/svgs');
 		foreach($surveys as &$survey) {
 			foreach($survey->questions as $question) {
-				if ($question->type === 'icon-choice') {
+				if ($question->type === 'icon-choice' && isset($question->config) && is_object($question->config)) {
+					// Stored options can be a list or a JSON object (decoded to stdClass): normalise both to a list.
+					// Drop malformed options: assigning ->icon on a string or null is a fatal on PHP 8.
+					$options = isset($question->config->options) && (is_array($question->config->options) || is_object($question->config->options))
+						? (array) $question->config->options
+						: array();
+					$question->config->options = array_values(array_filter($options, 'is_object'));
 					foreach($question->config->options as $option) {
-						$svg_file_path = plugin_dir_path(USERFEEDBACK_PLUGIN_FILE) . 'assets/vue/icon-choices/svgs/' . $option->icon->style . '/' . $option->icon->icon . '.svg';
+						// Only ever ship an SVG file the plugin owns; never the stored value.
+						$style = isset($option->icon->style) && in_array($option->icon->style, array('brands', 'regular', 'solid'), true) ? $option->icon->style : '';
+						$name  = isset($option->icon->icon) && is_string($option->icon->icon) ? preg_replace('/[^a-z0-9-]/', '', strtolower($option->icon->icon)) : '';
+						$svg_file_path = ($svg_base_dir && $style && $name) ? realpath($svg_base_dir . '/' . $style . '/' . $name . '.svg') : false;
 
-						if (file_exists($svg_file_path)) {
-							$svg_content = file_get_contents($svg_file_path);
-							$option->icon = $svg_content;
+						$option->icon = '';
+						if ($svg_file_path && 0 === strpos($svg_file_path, $svg_base_dir . DIRECTORY_SEPARATOR)) {
+							$option->icon = file_get_contents($svg_file_path);
 						}
 					}
 				}
@@ -711,14 +724,29 @@ class UserFeedback_Frontend
 			function ($survey) {
 				$thank_you_config = $survey->settings->thank_you;
 
-				if ($thank_you_config->type === 'redirect') {
-					$page_id = $thank_you_config->redirect_to->id;
+				if (isset($thank_you_config->message)) {
+					// Only a string can be a message. Anything else, such as a stored array, is dropped.
+					$thank_you_config->message = is_string($thank_you_config->message)
+						? wp_kses($thank_you_config->message, userfeedback_get_thank_you_allowed_html())
+						: '';
+				}
 
-					if ('publish' == get_post_status($page_id)) {
+				if ($thank_you_config->type === 'redirect') {
+					// The server owns this field: never serve a stored value.
+					$thank_you_config->redirect_url = '';
+					$page_id = isset($thank_you_config->redirect_to->id) ? $thank_you_config->redirect_to->id : 0;
+
+					if ($page_id && 'publish' == get_post_status($page_id)) {
 						$thank_you_config->redirect_url = get_permalink($page_id);
 					}
 				} else if ($thank_you_config->type === 'conditional_redirect' && is_array($thank_you_config->conditions)) {
 					foreach ($thank_you_config->conditions as &$condition) {
+						if (!is_object($condition)) {
+							continue;
+						}
+
+						$condition->redirect_url = '';
+
 						if (isset($condition->page->id)) {
 							$page_id = $condition->page->id;
 
@@ -962,6 +990,7 @@ class UserFeedback_Frontend
 				'is_licensed'        => userfeedback_is_licensed(),
 				'use_survey'         => $survey,
 				'addons'             => array(),
+				'nps_min_value'      => userfeedback_get_nps_min_value(),
 				'widget_settings'    => userfeedback_get_frontend_widget_settings(),
 				'translations'       => userfeedback_get_widget_jed_locale_data(),
 			)
@@ -1002,7 +1031,11 @@ class UserFeedback_Frontend
 					'widget_settings' => userfeedback_get_frontend_widget_settings(),
 					'is_preview'      => false,
 					'integrations'    => array(),
-					'addons'          => get_option('userfeedback_parsed_addons') ?: array(),
+					// Addons only run under Pro. The cached list outlives a downgrade to Lite,
+					// so without this gate the widget keeps enforcing Pro-only survey settings.
+					'addons'          => userfeedback_is_pro_version() ? ( get_option('userfeedback_parsed_addons') ?: array() ) : array(),
+					// Read from the running addon, not the cached list above, which can lag an update.
+					'nps_min_value'   => userfeedback_get_nps_min_value(),
 					'current_page'    => array(
 						'id'   => $post->ID,
 						'name' => $post->post_title,

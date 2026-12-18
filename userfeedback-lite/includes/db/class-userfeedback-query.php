@@ -206,6 +206,28 @@ class UserFeedback_Query {
 	}
 
 	/**
+	 * Check that a value is a plain column identifier, optionally table-qualified.
+	 * A WHERE key may also be wrapped in DATE().
+	 *
+	 * @param mixed $identifier Identifier to check.
+	 * @param bool  $allow_date Whether DATE(column) is accepted.
+	 * @return bool
+	 */
+	private static function is_valid_identifier( $identifier, $allow_date = false ) {
+		if ( ! is_string( $identifier ) ) {
+			return false;
+		}
+
+		$column = '(?:[A-Za-z_][A-Za-z0-9_]*\.)?[A-Za-z_][A-Za-z0-9_]*';
+
+		if ( preg_match( '/^' . $column . '\z/', $identifier ) ) {
+			return true;
+		}
+
+		return $allow_date && (bool) preg_match( '/^DATE\(' . $column . '\)\z/i', $identifier );
+	}
+
+	/**
 	 * Update Query Where clause
 	 *
 	 * @param array $args
@@ -232,7 +254,7 @@ class UserFeedback_Query {
 				$operator     = $value[1];
 				$target_value = $value[2];
 
-				if ( ! in_array( $operator, $allowed_symbols ) ) {
+				if ( ! in_array( $operator, $allowed_symbols, true ) || ! self::is_valid_identifier( $key, true ) ) {
 					continue;
 				}
 
@@ -243,6 +265,10 @@ class UserFeedback_Query {
 					$values[]      = $target_value;
 				}
 			} else {
+				if ( ! self::is_valid_identifier( $key, true ) ) {
+					continue;
+				}
+
 				if ( $value !== null ) {
 					$values[]      = $value;
 					$where_parts[] = "{$key} = '%s'";
@@ -250,6 +276,11 @@ class UserFeedback_Query {
 					$where_parts[] = "{$key} is null";
 				}
 			}
+		}
+
+		// Every condition was rejected: leave the existing clause untouched.
+		if ( empty( $where_parts ) ) {
+			return $this;
 		}
 
 		if ( empty( $where ) ) {
@@ -289,6 +320,11 @@ class UserFeedback_Query {
 	 * @return void
 	 */
 	public function join( $table, $this_table_attr, $other_table_attr ) {
+		if ( ! self::is_valid_identifier( $table ) || false !== strpos( $table, '.' )
+			|| ! self::is_valid_identifier( $this_table_attr ) || ! self::is_valid_identifier( $other_table_attr ) ) {
+			return;
+		}
+
 		$this->table_join = "LEFT JOIN {$table} on {$this_table_attr} = {$other_table_attr}";
 	}
 
@@ -300,8 +336,12 @@ class UserFeedback_Query {
 	 * @return UserFeedback_Query
 	 */
 	public function orderby( $attr, $order = 'ASC' ) {
+		if ( ! self::is_valid_identifier( $attr ) || false !== strpos( $attr, '.' ) ) {
+			return $this;
+		}
+
 		$this->orderby = $attr;
-		$this->order   = $order;
+		$this->order   = 'ASC' === strtoupper( (string) $order ) ? 'ASC' : 'DESC';
 
 		return $this;
 	}
@@ -313,6 +353,12 @@ class UserFeedback_Query {
 	 * @return $this
 	 */
 	public function group_by( $attr ) {
+		foreach ( explode( ',', (string) $attr ) as $group_column ) {
+			if ( ! self::is_valid_identifier( trim( $group_column ) ) ) {
+				return $this;
+			}
+		}
+
 		$this->selects[] = 'count(*) as count';
 		$this->group_by  = $attr;
 

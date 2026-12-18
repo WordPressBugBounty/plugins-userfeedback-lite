@@ -29,6 +29,11 @@ class UserFeedback_Dashboard_Widget {
 	public function register_dashboard_widget() {
 		global $wp_meta_boxes;
 
+		// The widget shows survey results; it needs the same capability as the Results screen.
+		if ( ! current_user_can( 'userfeedback_view_results' ) ) {
+			return;
+		}
+
 		wp_add_dashboard_widget(
 			self::WIDGET_KEY,
 			esc_html__( 'UserFeedback', 'userfeedback-lite' ),

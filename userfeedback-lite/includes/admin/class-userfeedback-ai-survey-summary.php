@@ -160,7 +160,7 @@ class Userfeedback_AI_Survey_Summary {
 									'count' => 0,
 								);
 							},
-							array( 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 )
+							array( 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 )
 						);
 						break;
 					case 'star-rating':
@@ -344,8 +344,9 @@ class Userfeedback_AI_Survey_Summary {
 
 		// Survey total responses
 		$license_key = UserFeedback()->license->get_site_license_key();
-		$api_url     = apply_filters( 'userfeedback_ai_summary_api_url', 'https://userfeedback.com/' );
-		$api_route   = 'wp-json/ai-summary/v1/get-summary';
+		// The AI summary service runs on Cloud Run, not on the userfeedback.com marketing site.
+		$api_url     = apply_filters( 'userfeedback_ai_summary_api_url', 'https://ai-summary.userfeedback.com/' );
+		$api_route   = 'v1/summary';
 
 		$post = wp_remote_post( $api_url . $api_route, array(
 			'method'  => 'POST',

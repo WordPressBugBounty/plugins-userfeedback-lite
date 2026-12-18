@@ -97,6 +97,10 @@ function userfeedback_install_plugin()
 		update_option('uncannyautomator_source', 'UF');
 	}
 
+	// Credit a WP Mail SMTP install. Runs before the optional activation below, and
+	// also covers an install the user activates later.
+	userfeedback_record_wp_mail_smtp_source( $installer->plugin_info() );
+
 	// Flush the cache and return the newly installed plugin basename.
 	wp_cache_flush();
 	
@@ -129,11 +133,26 @@ function userfeedback_activate_plugin(){
 	if ( ! $basename ) {
 		wp_send_json(
 			array(
+				'error'   => esc_html__( 'Missing plugin name.', 'userfeedback-lite' ),
 				'message' => esc_html__( 'Missing plugin name.', 'userfeedback-lite' ),
 			)
 		);
 	}
-	activate_plugin( $basename, '', false, true );
+
+	userfeedback_record_wp_mail_smtp_source( $basename );
+
+	// activate_plugin() returns a WP_Error when the plugin cannot be activated
+	// (missing file, fatal error on include, unmet requirements). Report that
+	// instead of unconditionally claiming success, so callers can trust it.
+	$activated = activate_plugin( $basename, '', false, true );
+
+	if ( is_wp_error( $activated ) ) {
+		wp_send_json(
+			array(
+				'error' => $activated->get_error_message(),
+			)
+		);
+	}
 
 	wp_send_json_success();
 	wp_die();

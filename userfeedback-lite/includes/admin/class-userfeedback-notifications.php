@@ -104,10 +104,32 @@ class UserFeedback_Notifications {
 
 		return new WP_REST_Response(
 			array(
-				'notifications' => $this->get_active_notifications(),
-				'dismissed'     => $this->get_dismissed_notifications(),
+				'notifications' => $this->sanitize_notifications_content( $this->get_active_notifications() ),
+				'dismissed'     => $this->sanitize_notifications_content( $this->get_dismissed_notifications() ),
 			)
 		);
+	}
+
+	/**
+	 * Run each notification body through wp_kses_post(): the admin drawer renders it as HTML.
+	 *
+	 * @param array $notifications Notifications.
+	 * @return array
+	 */
+	private function sanitize_notifications_content( $notifications ) {
+		if ( ! is_array( $notifications ) ) {
+			return array();
+		}
+
+		foreach ( $notifications as $index => $notification ) {
+			if ( is_array( $notification ) && isset( $notification['content'] ) && is_string( $notification['content'] ) ) {
+				$notifications[ $index ]['content'] = wp_kses_post( $notification['content'] );
+			} elseif ( is_object( $notification ) && isset( $notification->content ) && is_string( $notification->content ) ) {
+				$notification->content = wp_kses_post( $notification->content );
+			}
+		}
+
+		return $notifications;
 	}
 
 	/**
@@ -181,6 +203,20 @@ class UserFeedback_Notifications {
 	public function perform_notification_action( WP_REST_Request $request ) {
 		$class  = $request->get_param( 'class' );
 		$action = $request->get_param( 'action' );
+
+		// Only notification classes that expose actions may be invoked from a request.
+		$allowed_classes = array( 'UserFeedback_Notification_MonsterInsights' );
+
+		if ( ! is_string( $class ) || ! is_string( $action )
+			|| ! in_array( $class, $allowed_classes, true )
+			|| ! preg_match( '/^[a-z0-9_]+\z/', $action ) ) {
+			return new WP_REST_Response(
+				array(
+					'success' => false,
+				),
+				400
+			);
+		}
 
 		// Check if class exists
 		if ( ! class_exists( $class ) ) {

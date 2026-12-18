@@ -51,6 +51,71 @@ function userfeedback_get_license_type()
 }
 
 /**
+ * Minimum addon versions that core features depend on.
+ *
+ * Each addon checks the core version it needs, but nothing checks the reverse,
+ * and Pro sites update core and addons separately. When a change needs both
+ * core and an addon, add the addon's minimum version here in the same PR, so
+ * core can hold the feature back and ask the admin to update the addon.
+ *
+ * @return array[] Keyed by addon slug. `constant` is the addon's version constant.
+ */
+function userfeedback_get_addon_min_versions()
+{
+	return array(
+		// MI-382 moved NPS to 0-10; Question Types validates the score and rejected 0 before 1.2.1.
+		'question-types' => array(
+			'constant' => 'USERFEEDBACK_QUESTION_TYPES_VERSION',
+			'version'  => '1.2.1',
+			'name'     => __('Question Types', 'userfeedback-lite'),
+			'impact'   => __('Until it is updated, NPS questions use a 1-10 scale, because older versions reject a score of 0.', 'userfeedback-lite'),
+		),
+	);
+}
+
+/**
+ * Addons that are running but older than the version core needs.
+ *
+ * @return array[] Entries from userfeedback_get_addon_min_versions(), plus the running `installed_version`.
+ */
+function userfeedback_get_outdated_addons()
+{
+	// Addons only load under Pro, so under Lite an old addon can't break anything.
+	if (!userfeedback_is_pro_version()) {
+		return array();
+	}
+
+	$outdated = array();
+
+	foreach (userfeedback_get_addon_min_versions() as $slug => $addon) {
+		if (!defined($addon['constant'])) {
+			continue;
+		}
+
+		$installed_version = constant($addon['constant']);
+
+		if (version_compare($installed_version, $addon['version'], '<')) {
+			$outdated[$slug] = array_merge($addon, array('installed_version' => $installed_version));
+		}
+	}
+
+	return $outdated;
+}
+
+/**
+ * Lowest score the NPS question offers.
+ *
+ * NPS is 0-10, but Question Types before 1.2.1 rejects a 0 on the server, and
+ * the response is lost. Offer 1-10 until that addon is updated.
+ *
+ * @return int 0 or 1.
+ */
+function userfeedback_get_nps_min_value()
+{
+	return array_key_exists('question-types', userfeedback_get_outdated_addons()) ? 1 : 0;
+}
+
+/**
  * Get the user roles of this WordPress blog
  *
  * @return array
@@ -214,6 +279,81 @@ function userfeedback_can_install_plugins()
 	}
 
 	return true;
+}
+
+/**
+ * Whether a plugin basename or slug names WP Mail SMTP, in either edition.
+ *
+ * @param mixed $plugin Plugin basename, e.g. `wp-mail-smtp/wp_mail_smtp.php`, or the
+ *                      wordpress.org slug `wp-mail-smtp`.
+ *
+ * @return bool
+ */
+function userfeedback_is_wp_mail_smtp_plugin($plugin)
+{
+	return in_array(
+		$plugin,
+		array(
+			'wp-mail-smtp/wp_mail_smtp.php',
+			'wp-mail-smtp-pro/wp_mail_smtp.php',
+			'wp-mail-smtp',
+		),
+		true
+	);
+}
+
+/**
+ * Credit UserFeedback as the source of a WP Mail SMTP install.
+ *
+ * WP Mail SMTP reads `wp_mail_smtp_source` to count the installs each partner plugin
+ * brings in. Call this right before activating WP Mail SMTP, or right after an install
+ * that leaves activation to the user. It does nothing for any other plugin.
+ *
+ * add_option(), never update_option(): the first plugin that installed WP Mail SMTP
+ * keeps the credit, so an existing value is never overwritten.
+ *
+ * @param mixed $plugin Plugin basename or slug about to be activated or just installed.
+ *
+ * @return void
+ */
+function userfeedback_record_wp_mail_smtp_source($plugin)
+{
+	if (!userfeedback_is_wp_mail_smtp_plugin($plugin)) {
+		return;
+	}
+
+	add_option('wp_mail_smtp_source', 'userfeedback');
+}
+
+/**
+ * Check that an add-on package URL is served over HTTPS from a trusted host.
+ *
+ * @param string $url Package URL.
+ *
+ * @return bool
+ */
+function userfeedback_is_trusted_addon_url($url)
+{
+	if (!is_string($url) || '' === $url) {
+		return false;
+	}
+
+	$scheme = wp_parse_url($url, PHP_URL_SCHEME);
+	$host   = wp_parse_url($url, PHP_URL_HOST);
+
+	if ('https' !== $scheme || empty($host)) {
+		return false;
+	}
+
+	$trusted_hosts = apply_filters(
+		'userfeedback_trusted_addon_hosts',
+		array('monsterinsights.s3.us-east-1.amazonaws.com')
+	);
+
+	// Host names are case-insensitive, so compare the filtered list in lower case too.
+	$trusted_hosts = array_map('strtolower', array_filter((array) $trusted_hosts, 'is_string'));
+
+	return in_array(strtolower($host), $trusted_hosts, true);
 }
 
 /**
@@ -454,7 +594,199 @@ function userfeedback_decode_string($string)
 	return wp_kses_decode_entities(html_entity_decode($string, ENT_QUOTES));
 }
 
-add_filter('userfeedback_email_message', 'userfeedback_decode_string');
+/**
+ * Tags allowed in a survey's thank-you message.
+ *
+ * @return array
+ */
+function userfeedback_get_thank_you_allowed_html()
+{
+	return array(
+		'a'      => array(
+			'href'   => array(),
+			'target' => array(),
+			'rel'    => array(),
+		),
+		'strong' => array(),
+		'em'     => array(),
+		'b'      => array(),
+		'i'      => array(),
+		'br'     => array(),
+		'p'      => array(),
+	);
+}
+
+/**
+ * Reduce a survey string to plain text.
+ *
+ * Removes anything an HTML parser would treat as markup, but keeps a lone "<"
+ * (e.g. "<5 years"), plain words after an unclosed "<" at the very end
+ * (e.g. "a<b", "price<budget for you") and
+ * percent-encoded octets (URL targeting rules), which sanitize_text_field()
+ * would encode or strip.
+ *
+ * The result is plain text, not safe HTML: escape it wherever it is output.
+ *
+ * @param string $value Raw value.
+ *
+ * @return string
+ */
+function userfeedback_sanitize_survey_text($value)
+{
+	$value = wp_check_invalid_utf8($value);
+
+	do {
+		$previous = $value;
+		$value    = preg_replace('@<(script|style)[^>]*?>.*?</\\1\s*>@si', '', $value);
+		$value    = preg_replace('@<[a-zA-Z/!?][^>]*>@', '', $value);
+		// An unclosed tag at the end can still pick up a later ">" where the text is
+		// printed. Keep the last one when it cannot set an attribute value or open a
+		// raw-text, template or foreign (svg, math) element, such as "<b" in "a<b" or
+		// "<budget for you" in "price<budget for you". "<" is outside the kept class,
+		// so each check stops at the next "<" and long input stays linear.
+		$value    = preg_replace(
+			'@<(?!(?!(?:script|style|iframe|noscript|noembed|noframes|textarea|title|xmp|plaintext|template|svg|math)(?![a-z0-9]))[a-z][^<=\'"`/>]*\z)[a-z/!?][^>]*\z@i',
+			'',
+			$value
+		);
+	} while (is_string($value) && $previous !== $value);
+
+	return is_string($value) ? $value : '';
+}
+
+/**
+ * Recursively reduce every string in a survey structure to plain text.
+ *
+ * @param mixed $value Value to sanitize.
+ *
+ * @return mixed
+ */
+function userfeedback_sanitize_survey_value($value)
+{
+	if (is_array($value)) {
+		foreach ($value as $key => $item) {
+			$value[$key] = userfeedback_sanitize_survey_value($item);
+		}
+		return $value;
+	}
+
+	if (is_object($value)) {
+		foreach (get_object_vars($value) as $key => $item) {
+			$value->$key = userfeedback_sanitize_survey_value($item);
+		}
+		return $value;
+	}
+
+	return is_string($value) ? userfeedback_sanitize_survey_text($value) : $value;
+}
+
+/**
+ * Sanitize the survey params received by the save-survey endpoint.
+ *
+ * Survey content is plain text, except the thank-you message, which keeps a
+ * small tag set. Redirect URLs are computed by the server on output and are
+ * never stored.
+ *
+ * @param array $params Request params.
+ *
+ * @return array
+ */
+function userfeedback_sanitize_survey_params($params)
+{
+	if (!is_array($params)) {
+		return array();
+	}
+
+	if (isset($params['status']) && !in_array($params['status'], array('publish', 'draft', 'trash'), true)) {
+		unset($params['status']);
+	}
+
+	// Keep the thank-you message aside: it is the one field that allows markup.
+	$thank_you_message = null;
+	if (isset($params['settings']['thank_you']['message']) && is_string($params['settings']['thank_you']['message'])) {
+		$thank_you_message = $params['settings']['thank_you']['message'];
+	}
+
+	$params = userfeedback_sanitize_survey_value($params);
+
+	if (null !== $thank_you_message) {
+		$params['settings']['thank_you']['message'] = wp_kses($thank_you_message, userfeedback_get_thank_you_allowed_html());
+	} elseif (isset($params['settings']['thank_you']['message'])) {
+		// Only a string can be a message.
+		$params['settings']['thank_you']['message'] = '';
+	}
+
+	if (isset($params['settings']['thank_you']) && is_array($params['settings']['thank_you'])) {
+		unset($params['settings']['thank_you']['redirect_url']);
+
+		if (isset($params['settings']['thank_you']['conditions']) && is_array($params['settings']['thank_you']['conditions'])) {
+			foreach ($params['settings']['thank_you']['conditions'] as $index => $condition) {
+				if (is_array($condition)) {
+					unset($params['settings']['thank_you']['conditions'][$index]['redirect_url']);
+				}
+			}
+		}
+	}
+
+	if (isset($params['settings']['google_drive']['spreadsheet_id']) && is_string($params['settings']['google_drive']['spreadsheet_id'])) {
+		$params['settings']['google_drive']['spreadsheet_id'] = preg_replace('/[^A-Za-z0-9_-]/', '', $params['settings']['google_drive']['spreadsheet_id']);
+	}
+
+	if (isset($params['notifications']['webhook']['webhooks']) && is_array($params['notifications']['webhook']['webhooks'])) {
+		foreach ($params['notifications']['webhook']['webhooks'] as $index => $webhook) {
+			if (is_array($webhook) && isset($webhook['request_url'])) {
+				$params['notifications']['webhook']['webhooks'][$index]['request_url'] = is_string($webhook['request_url'])
+					? esc_url_raw($webhook['request_url'], array('http', 'https'))
+					: '';
+			}
+
+			// The secret is sent as a header value, so it may not hold line breaks.
+			if (is_array($webhook) && isset($webhook['secret'])) {
+				$params['notifications']['webhook']['webhooks'][$index]['secret'] = is_scalar($webhook['secret'])
+					? preg_replace('/[\r\n]/', '', (string) $webhook['secret'])
+					: '';
+			}
+		}
+	}
+
+	if (isset($params['questions']) && is_array($params['questions'])) {
+		foreach ($params['questions'] as $q_index => $question) {
+			if (!is_array($question) || !isset($question['type']) || 'icon-choice' !== $question['type']
+				|| !isset($question['config']['options']) || !is_array($question['config']['options'])) {
+				continue;
+			}
+
+			foreach ($question['config']['options'] as $o_index => $option) {
+				// An icon-choice option must be an object. Drop anything else.
+				if (!is_array($option)) {
+					unset($params['questions'][$q_index]['config']['options'][$o_index]);
+					continue;
+				}
+
+				if (!array_key_exists('icon', $option)) {
+					continue;
+				}
+
+				$icon  = is_array($option['icon']) ? $option['icon'] : array();
+				$style = isset($icon['style']) && in_array($icon['style'], array('brands', 'regular', 'solid'), true) ? $icon['style'] : '';
+				$name  = isset($icon['icon']) && is_string($icon['icon']) ? preg_replace('/[^a-z0-9-]/', '', strtolower($icon['icon'])) : '';
+
+				$params['questions'][$q_index]['config']['options'][$o_index]['icon'] = array_merge(
+					$icon,
+					array(
+						'style' => $style,
+						'icon'  => $name,
+					)
+				);
+			}
+
+			// Keep a JSON array after any option was dropped.
+			$params['questions'][$q_index]['config']['options'] = array_values($params['questions'][$q_index]['config']['options']);
+		}
+	}
+
+	return $params;
+}
 
 /**
  * Sanitize a string, that can be a multiline.
@@ -690,6 +1022,7 @@ function userfeedback_get_widget_translation_strings()
 			'Close',
 			'Next',
 			'Skip',
+			'Sorry, we couldn\'t send your response. Please try again.',
 			'Thanks for your feedback!',
 			'UserFeedback logo',
 			// WidgetText, WidgetLongText.

@@ -48,7 +48,7 @@ class UserFeedback_Notification_Popular_Survey extends UserFeedback_Notification
 			$this->content = sprintf(
 				// translators: %s is the survey title.
 				__( 'Your Survey, %s is popular! See what your visitors are saying', 'userfeedback-lite' ),
-				$survey->title
+				esc_html( $survey->title )
 			);
 	
 			$this->buttons[] = array(

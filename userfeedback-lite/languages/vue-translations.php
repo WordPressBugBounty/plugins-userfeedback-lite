@@ -22,25 +22,26 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/post-ratings-upsell/store/index.js:60
 	__( 'Thanks for your rating!', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/branding/components/SurveyBrandingOptions.vue:17
+	// Reference: src/plugins/addons/branding/components/GlobalBrandingOptions.vue:23
 	__( 'Light', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/branding/components/SurveyBrandingOptions.vue:21
+	// Reference: src/plugins/addons/branding/components/GlobalBrandingOptions.vue:27
 	__( 'Dark', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/branding/components/SurveyBrandingOptions.vue:28
+	// Reference: src/plugins/addons/branding/components/GlobalBrandingOptions.vue:34
 	__( 'Color Scheme', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/branding/components/SurveyBrandingOptions.vue:29
+	// Reference: src/plugins/addons/branding/components/GlobalBrandingOptions.vue:35
 	__( 'Widget Color', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:71
+	// Reference: src/plugins/addons/branding/components/GlobalBrandingOptions.vue:36
 	__( 'Text Color', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:72
+	// Reference: src/plugins/addons/branding/components/GlobalBrandingOptions.vue:37
 	__( 'Button Color', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhooks.vue:25
+	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:32
+	// Reference: src/modules/surveys/components/builder/google-drive/GoogleDriveIntegration.vue:27
 	__( 'Install & Activate', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsHeatmaps.vue:45
@@ -55,45 +56,43 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsHeatmaps.vue:47
 	__( 'Heatmaps is an ELITE feature', 'userfeedback-lite' ),
 
-	// Reference: src/modules/heatmap-preview/UserFeedbackHeatmap.vue:25
+	// Reference: src/modules/heatmap-preview/UserFeedbackHeatmap.vue:26
 	__( 'We\'re sorry, the heatmaps feature is not available on your plan. Please upgrade to the elite plan to unlock all these awesome features.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/UserFeedbackAddons.vue:36
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:37
 	__( 'UserFeedback Addons', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/UserFeedbackAddons.vue:37
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:38
 	__( 'Search Addons', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/UserFeedbackAddons.vue:39
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:40
 	__( 'Please enter a valid %slicense key%s to enable addons', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/UserFeedbackAddons.vue:43
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:44
 	__( 'UserFeedback Addons are a PRO feature', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/UserFeedbackAddons.vue:44
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:45
 	__( 'Please upgrade to PRO to unlock device targeting, complete branding, and more!', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/UserFeedbackAddons.vue:46
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:47
 	__( '<a target="_blank" class="button user-feedback-button" rel="noopener" href="%s"><b>Upgrade Now</b></a>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/post-ratings-upsell/UserFeedbackPostRatings.vue:23
 	// Reference: src/utils/addons.js:21
 	__( 'Post Ratings', 'userfeedback-lite' ),
 
-	// Reference: src/modules/post-ratings-upsell/UserFeedbackPostRatings.vue:24
+	// Reference: src/modules/post-ratings-upsell/UserFeedbackPostRatings.vue:25
 	__( 'Get valuable feedback on all your post content. Please install the post ratings addon to unlock all the awesome features.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/post-ratings-upsell/UserFeedbackPostRatings.vue:25
+	// Reference: src/modules/post-ratings-upsell/UserFeedbackPostRatings.vue:26
 	__( 'We\'re sorry, post ratings is not available on your plan. Please upgrade to the pro plan to unlock all these awesome features.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/question-types/components/admin/builder/question-types/QuestionNps.vue:17
+	// Reference: src/plugins/addons/question-types/components/frontend/WidgetNps.vue:23
 	__( 'Not Likely', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/question-types/components/admin/builder/question-types/QuestionNps.vue:18
+	// Reference: src/plugins/addons/question-types/components/frontend/WidgetNps.vue:24
 	__( 'Extremely Likely', 'userfeedback-lite' ),
 
 	// Reference: src/modules/dashboard-widget/UserFeedbackDashboardWidget.vue:111
-	// Reference: src/modules/results/views/UserFeedbackResultsOverview.vue:218
 	_n_noop( '%s Response', '%s Responses', 'userfeedback-lite' ),
 
 	// Reference: src/modules/dashboard-widget/UserFeedbackDashboardWidget.vue:21
@@ -102,121 +101,118 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/dashboard-widget/UserFeedbackDashboardWidget.vue:22
 	__( 'Total Entries by Survey', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:215
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:188
 	__( 'Responses', 'userfeedback-lite' ),
 
 	// Reference: src/modules/dashboard-widget/UserFeedbackDashboardWidget.vue:38
-	// Reference: src/modules/results/views/UserFeedbackResultsOverview.vue:41
 	__( 'Last 7 Days', 'userfeedback-lite' ),
 
 	// Reference: src/modules/dashboard-widget/UserFeedbackDashboardWidget.vue:47
-	// Reference: src/modules/results/views/UserFeedbackResultsOverview.vue:42
 	__( 'Last 30 Days', 'userfeedback-lite' ),
 
 	// Reference: src/plugins/addons/question-types/components/frontend/QuestionCommentBox.vue:25
 	__( 'Anything to add?', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:16
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:17
 	__( 'Making Email Deliverability Easy for WordPress', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:17
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:18
 	__( 'WP Mail SMTP fixes deliverability problems with your WordPress emails and form notifications. It\'s built by the same folks behind WPForms.', 'userfeedback-lite' ),
 
-	// Reference: src/lib/components-plugin/components/controls/ImageUploader.vue:18
+	// Reference: src/lib/components-plugin/components/controls/ImageRadioOptionsCreator.vue:38
 	__( 'Upload Image', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:20
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:21
 	__( 'Used by 2+ million websites.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:21
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:22
 	__( 'Free mailers: SendLayer, SMTP.com, Sendinblue, Google Workspace / Gmail, Mailgun, Postmark, SendGrid.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:22
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:23
 	__( 'Pro mailers: Amazon SES, Microsoft 365 / Outlook.com, Zoho Mail.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:25
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:26
 	__( 'Install and Activate WP Mail SMTP', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:26
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:27
 	__( 'Install WP Mail SMTP from the WordPress.org plugin repository.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:27
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:28
 	__( 'Activate WP Mail SMTP', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:28
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:30
 	__( 'Install WP Mail SMTP', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:49
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:29
+	// Reference: src/modules/onboarding/components/UserFeedbackInstallItem.vue:35
 	__( 'Installing...', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:30
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:32
 	__( 'WP Mail SMTP Installed', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:33
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:42
 	__( 'Set Up WP Mail SMTP', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:34
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:43
 	__( 'Select and configure your mailer.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:35
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:44
 	__( 'Open Setup Wizard', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:28
+	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapResult.vue:36
 	__( 'Device Type', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:29
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:33
 	__( 'Choose on which types of devices the Survey will appear.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:30
+	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapResult.vue:55
 	__( 'Desktop', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:31
+	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapResult.vue:59
 	__( 'Tablet', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:32
+	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapResult.vue:63
 	__( 'Mobile', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:33
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:37
 	__( 'Pages', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:34
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:38
 	__( 'Choose on which pages the Survey will be appear.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:35
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:39
 	__( 'All Pages', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:36
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:40
 	__( 'Advanced: (survey will display if all specified conditions are met)', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:37
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:41
 	__( 'Geo Targeting', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:38
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:42
 	__( 'Choose to show your survey to only specific geographies', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:39
+	// Reference: src/utils/addons.js:19
 	__( 'Geo Restrictions', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:40
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:44
 	__( 'Select Country', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:41
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:45
 	__( 'Show to everyone', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:42
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:46
 	__( 'Show to users only in specific countries', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:43
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:47
 	__( 'Custom Device Type', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:44
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:48
 	__( 'Conditional Display', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTargeting.vue:22
+	// Reference: src/modules/surveys/views/builder/SurveyPreview.vue:29
 	__( 'Activate Addon', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:46
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:62
 	__( 'Please activate the Geo Restrictions addon to access this feature.', 'userfeedback-lite' ),
 
 	// Reference: src/plugins/addons/branding/components/GlobalBrandingOptions.vue:38
@@ -267,55 +263,51 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:41
 	__( 'Skip', 'userfeedback-lite' ),
 
-	// Reference: src/lib/components-plugin/components/header/AdminHeader.vue:31
+	// Reference: src/modules/frontend/UserFeedbackWidget.vue:141
 	__( 'Close', 'userfeedback-lite' ),
 
-	// Reference: src/modules/frontend/UserFeedbackWidget.vue:139
+	// Reference: src/modules/frontend/UserFeedbackWidget.vue:142
 	__( 'UserFeedback logo', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/utils/survey-utils.js:27
+	// Reference: src/modules/surveys/components/builder/SurveyThankYouMessageCard.vue:102
 	__( 'Thanks for your feedback!', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/utils/builder-steps.js:10
 	__( 'Questions', 'userfeedback-lite' ),
 
-	// Reference: src/lib/components-plugin/components/notifications-drawer/NotificationsDrawer.vue:51
 	// Reference: src/modules/surveys/utils/builder-steps.js:18
 	__( 'Notifications', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/utils/builder-steps.js:22
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:236
 	__( 'Publish', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/utils/builder-steps.js:6
 	__( 'Setup', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/store/license.js:102
+	// Reference: src/modules/settings/store/license.js:108
 	__( 'Your license key for UserFeedback is invalid. The key no longer exists or the user associated with the key has been deleted. Please use a different key.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/store/license.js:86
+	// Reference: src/modules/settings/store/license.js:92
 	/* Translators: Adds a link to the license renewal. */
 	__( 'Your license key for UserFeedback has expired. %1$sPlease click here to renew your license key.%2$s', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/store/license.js:94
+	// Reference: src/modules/settings/store/license.js:100
 	__( 'Your license key for UserFeedback has been disabled. Please use a different key.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:53
-	// Reference: src/utils/logic.js:11
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:54
 	__( 'Is not', 'userfeedback-lite' ),
 
-	// Reference: src/utils/logic.js:19
+	// Reference: src/utils/logic.js:20
 	__( 'Lower than', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:116
-	// Reference: src/utils/logic.js:23
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:117
 	__( 'Greater than', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:62
-	// Reference: src/utils/logic.js:31
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:63
 	__( 'Includes', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:49
-	// Reference: src/utils/logic.js:7
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:50
 	__( 'Is', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsWrapper.vue:23
@@ -336,11 +328,10 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsWrapper.vue:30
 	__( 'Misc', 'userfeedback-lite' ),
 
-	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettingsWrapper.vue:17
-	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsWrapper.vue:31
+	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettingsWrapper.vue:17
 	__( 'Save Settings', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsWrapper.vue:52
+	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettingsWrapper.vue:34
 	__( 'Settings saved.', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsWrapper.vue:62
@@ -355,20 +346,20 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:114
 	__( 'There was an error refreshing your license', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:130
+	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:129
 	__( 'Verifying license...', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:194
+	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:197
 	__( 'Please wait...', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:212
+	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:215
 	__( 'There was an error unlocking UserFeedback PRO please try again or install manually.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:214
+	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:192
 	// Reference: src/modules/surveys/components/builder/google-drive/GoogleDriveIntegration.vue:87
 	__( 'Error', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:221
+	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:224
 	__( 'Ok', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:34
@@ -389,7 +380,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:45
 	__( 'Verify', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:50
+	// Reference: src/modules/settings/components/plugins/UserFeedbackPluginCrossSale.vue:21
 	__( 'Deactivate', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:48
@@ -413,82 +404,86 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:68
 	__( 'Launch Setup Wizard', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsResults.vue:38
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:182
 	__( 'Results', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:62
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyPreview.vue:23
+	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettingsWrapper.vue:18
 	__( 'Preview', 'userfeedback-lite' ),
 
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:21
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:64
 	__( 'Icon', 'userfeedback-lite' ),
 
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:22
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:65
 	__( 'Icon Color', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:23
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:23
 	__( 'Rating Question', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:25
+	// Reference: src/modules/surveys/components/builder/SurveyThankYouMessageCard.vue:43
 	__( 'Thank You Message', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:27
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:27
 	__( 'Choose a Font', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:29
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:29
 	__( 'Rating Instruction Message', 'userfeedback-lite' ),
 
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:31
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:70
 	__( 'Background Color', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:32
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:32
 	__( 'Use Review Schema', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:33
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:33
 	__( 'Enabling this will output SEO schema for ratings', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:34
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:34
 	__( 'Show UserFeedback Logo on Confirmation', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:35
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:35
 	__( 'Show Vote Count', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:36
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:36
 	__( 'Show Rating', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:37
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:37
 	__( 'Yes', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:38
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:38
 	__( 'No', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:39
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:39
 	__( 'Show the post Ratings', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:40
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:40
 	__( 'Use Shortcode: [userfeedback-post-ratings]', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:47
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:47
 	__( 'After the Content', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:51
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:51
 	__( 'Above the Comment Form', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:55
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:55
 	__( 'Below the Comment Form', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettings.vue:59
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsSettings.vue:59
 	__( 'Manually Display Post Ratings', 'userfeedback-lite' ),
 
 	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResultsDetails.vue:35
 	__( 'Go Back', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:213
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResults.vue:32
 	__( 'Export', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsResults.vue:40
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResults.vue:33
 	__( 'Export Excel', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:49
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResultsDetails.vue:39
 	__( 'Date', 'userfeedback-lite' ),
 
 	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResultsDetails.vue:40
@@ -497,28 +492,28 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResultsDetails.vue:41
 	__( 'Rating', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsResults.vue:42
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResults.vue:35
 	__( 'No Results Found', 'userfeedback-lite' ),
 
 	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResultsDetails.vue:45
 	__( 'There are no rating results to display for the selected criteria.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsResults.vue:43
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResults.vue:36
 	__( 'There are no post rating results to display for the selected criteria.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsResults.vue:58
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResults.vue:51
 	__( 'Post/Page Name', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsResults.vue:68
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResults.vue:61
 	__( 'Number of Ratings', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsResults.vue:73
+	// Reference: src/modules/post-ratings-upsell/views/UserFeedbackPostRatingsResults.vue:66
 	__( 'Average Rating', 'userfeedback-lite' ),
 
 	// Reference: src/modules/results/views/UserFeedbackSurveyResults.vue:43
 	__( 'Survey Results', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackSurveyResults.vue:44
+	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:245
 	__( 'Export Results', 'userfeedback-lite' ),
 
 	// Reference: src/modules/results/views/UserFeedbackSurveyResults.vue:45
@@ -536,10 +531,10 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/results/views/UserFeedbackSurveyResults.vue:50
 	__( 'Impressions', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackSurveyResults.vue:52
+	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:249
 	__( 'Upgrade to Pro to unlock Export Results. <a target="_blank" rel="noopener" href="%s"><b>Upgrade Now</b></a>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackSingleResponse.vue:41
+	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:41
 	__( 'Response #%d', 'userfeedback-lite' ),
 
 	// Reference: src/modules/results/views/UserFeedbackSingleResponse.vue:42
@@ -569,56 +564,52 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/results/views/UserFeedbackSingleResponse.vue:51
 	__( 'Device:', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:212
+	// Reference: src/modules/onboarding/components/UserFeedbackInstallItem.vue:37
 	__( 'Skipped', 'userfeedback-lite' ),
 
 	// Reference: src/modules/results/views/UserFeedbackSingleResponse.vue:53
 	__( 'Comments', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:211
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:212
 	__( 'Delete permanently', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:221
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:222
 	__( 'Restore', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:226
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:227
 	__( 'Delete Permanently', 'userfeedback-lite' ),
 
-	// Reference: src/lib/components-plugin/components/table/AdminTable.vue:118
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:261
-	// Reference: src/plugins/addons/email-surveys/views/UserFeedbackEmailSurveysList.vue:206
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:262
 	__( 'All', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackResultsOverview.vue:80
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:264
 	__( 'Published', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/views/UserFeedbackEmailSurveyResults.vue:76
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:270
 	__( 'Trash', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:243
+	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:244
 	__( 'Back to Results', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:245
+	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:246
 	__( 'View', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:49
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:48
-	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapOverview.vue:51
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:63
 	__( 'Delete', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:253
+	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:254
 	__( 'Upgrade to Pro to unlock this feature. <a target="_blank" rel="noopener" href="%s"><b>Upgrade Now</b></a>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackResultsOverview.vue:58
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:58
 	__( 'Title', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:54
+	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:55
 	__( 'Page Submitted', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:67
+	// Reference: src/modules/results/views/UserFeedbackSurveyResponses.vue:68
 	__( 'Date Submitted', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackResultsOverview.vue:73
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:73
 	__( 'Status', 'userfeedback-lite' ),
 
 	// Reference: src/modules/dashboard-widget/components/UserFeedbackDashboardWidgetSurveys.vue:28
@@ -639,10 +630,10 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/results/views/UserFeedbackResultsOverview.vue:46
 	__( 'Upgrade to Pro to unlock Date Ranges. <a target="_blank" rel="noopener" href="%s"><b>Upgrade Now</b></a>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackResultsOverview.vue:77
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:268
 	__( 'Draft', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/views/UserFeedbackResultsOverview.vue:90
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:110
 	__( 'Created', 'userfeedback-lite' ),
 
 	// Reference: src/modules/results/views/UserFeedbackResultsOverview.vue:96
@@ -651,16 +642,16 @@ $generated_i18n_strings = array(
 	// Reference: src/components/notifications/UserFeedbackNotifications.vue:17
 	__( 'No notifications', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/api/addons.js:46
+	// Reference: src/modules/addons/api/addons.js:67
 	__( 'Installing Addon', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/api/addons.js:65
+	// Reference: src/modules/addons/api/addons.js:91
 	__( 'Activating Addon', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/api/addons.js:66
+	// Reference: src/modules/onboarding/UserFeedbackOnboarding.vue:50
 	__( 'Please wait', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/api/addons.js:82
+	// Reference: src/modules/addons/api/addons.js:113
 	__( 'Addon Activated', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/about/UserFeedbackAboutWrapper.vue:13
@@ -729,7 +720,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/views/builder/SurveyPreview.vue:26
 	__( 'Upgrade to Pro to unlock advanced branding settings. <a target="_blank" rel="noopener" href="%s"><b>Upgrade Now</b></a>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:82
+	// Reference: src/modules/surveys/views/builder/SurveyPreview.vue:30
 	__( 'Please activate the Branding addon to access this feature.', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:10
@@ -738,7 +729,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:106
 	__( 'Match your brand colors on your survey', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:110
+	// Reference: src/modules/settings/components/welcome/UserFeedbackWelcomeFeatures.vue:41
 	__( 'Device Targeting', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:118
@@ -771,14 +762,13 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:166
 	__( 'Set start / end times for survey collection', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:170
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:100
 	__( 'Enhanced Notifications', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:178
 	__( 'Choose to send feedback to specific emails based upon survey responses', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:142
-	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:18
+	// Reference: src/modules/onboarding/components/UserFeedbackInstallItem.vue:38
 	__( 'Pro', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:182
@@ -820,7 +810,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:46
 	__( 'Included', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:50
+	// Reference: src/utils/addons.js:11
 	__( 'Question Types', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/about/UserFeedbackAboutLiteVsPro.vue:58
@@ -907,17 +897,17 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsMisc.vue:38
 	__( '<b>None</b> - Manually update everything.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:260
+	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:125
 	__( 'Star Rating', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/views/builder/SurveyQuestions.vue:112
 	__( 'How would you rate your overall experience?', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:252
+	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:131
 	__( 'Net Promoter Score', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/views/builder/SurveyQuestions.vue:119
-	__( 'On a scale of 1-10, how likely would you recommend us to a friend or colleague?', 'userfeedback-lite' ),
+	__( 'On a scale of 0-10, how likely would you recommend us to a friend or colleague?', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/views/builder/SurveyQuestions.vue:34
 	__( 'Add Question', 'userfeedback-lite' ),
@@ -926,30 +916,28 @@ $generated_i18n_strings = array(
 	__( 'Build', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:66
-	// Reference: src/modules/surveys/views/builder/SurveyQuestions.vue:38
 	__( 'Net Promoter', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:83
-	// Reference: src/modules/surveys/views/builder/SurveyQuestions.vue:60
 	__( 'Checkboxes', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:244
+	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:89
 	__( 'Radio Buttons', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:246
+	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:95
 	__( 'Image Radio', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:248
+	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:101
 	__( 'Icon Choice', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:256
+	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:107
 	__( 'Email Capture', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/QuestionStatsCard.vue:258
+	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:113
 	__( 'Single Text Field', 'userfeedback-lite' ),
 
+	// Reference: src/modules/surveys/components/builder/QuestionCard.vue:61
 	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:119
-	// Reference: src/modules/surveys/views/builder/SurveyQuestions.vue:102
 	__( 'Long Answer', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/views/builder/SurveySetup.vue:52
@@ -964,7 +952,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/views/builder/SurveySetup.vue:58
 	__( 'Create %s', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/welcome/UserFeedbackWelcomeUpgradeBanner.vue:21
+	// Reference: src/components/quick-links/UserFeedbackQuickLinks.vue:18
 	__( 'Upgrade to Pro', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/components/plugins/UserFeedbackAddonBlock.vue:40
@@ -980,70 +968,70 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/views/builder/SurveySetup.vue:112
 	__( 'Please enter a valid %slicense key%s to enable Pro templates', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:114
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:135
 	__( 'Save as Draft', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:118
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:139
 	__( 'Save and Schedule', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:121
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:142
 	__( 'Save and Publish', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:132
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:153
 	__( 'Summary of %s', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:134
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:155
 	_n_noop( '<b>%d</b> question', '<b>%d</b> questions', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:137
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:158
 	__( 'Survey will be displayed on ', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:138
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:159
 	__( 'Survey will be displayed ', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:145
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:168
 	__( 'Survey Status', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:146
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:169
 	__( 'Decide the status of this Survey.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:149
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:172
 	__( 'Upgrade to Pro to unlock Survey Scheduling. <a target="_blank" rel="noopener" href="%s"><b>Upgrade Now</b></a>', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:83
 	__( 'Please activate the Behavior addon to access Survey Scheduling.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:41
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:42
 	__( 'All Device Types', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:51
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:52
 	__( '<b>on All Pages</b>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:54
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:55
 	__( '<b>based upon custom targeting options</b>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:63
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:82
 	__( 'Survey will launch <b>after a delay of %d seconds</b>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:65
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:84
 	__( 'Survey will launch when a user is <b>about to abandon the page on Desktop</b>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:67
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:86
 	__( 'When a user <b>scrolls halfway down</b> the page', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:77
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:96
 	__( 'Survey will <b>continue to launch</b> until the visitor submits a response', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:79
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:98
 	__( 'Survey will <b>launch only once</b>, even if the visitor didn\'t respond', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:81
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:100
 	__( 'Survey will <b>launch over and over</b>, even if they have responded', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:91
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:112
 	__( 'Survey will run <b>indefinitely</b>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:93
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:114
 	__( 'Survey will run <b>until %s %d</b>', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/views/UserFeedbackSurveyEditor.vue:112
@@ -1052,7 +1040,6 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/views/UserFeedbackSurveyEditor.vue:136
 	__( 'This Survey has already collected responses. To make changes, please <b><a href="%s">duplicate this Survey</a></b> or <b><a href="%s">create a new one</a></b>', 'userfeedback-lite' ),
 
-	// Reference: src/lib/components-plugin/components/controls/EditableText.vue:41
 	// Reference: src/plugins/addons/email-surveys/views/UserFeedbackEmailSurveyEditor.vue:83
 	__( 'Save', 'userfeedback-lite' ),
 
@@ -1062,77 +1049,76 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/views/builder/SurveyNotifications.vue:21
 	__( 'Set up a series of actions that will trigger after a visitor submits a Survey.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyNotificationEmail.vue:40
+	// Reference: src/modules/surveys/views/builder/SurveyNotifications.vue:23
 	__( 'Send Email', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:115
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:116
 	__( 'Shortcode', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:122
-	// Reference: src/plugins/addons/email-surveys/views/UserFeedbackEmailSurveysList.vue:102
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:123
 	__( 'Copied to Clipboard', 'userfeedback-lite' ),
 
-	// Reference: src/lib/components-plugin/components/controls/EditableText.vue:40
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:171
 	__( 'Edit', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:194
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:195
 	__( 'Duplicate', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:240
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:241
 	__( 'Make Draft', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:265
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:266
 	__( 'Scheduled', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:31
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:32
 	__( 'Surveys', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:87
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:33
 	__( 'Create New', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:89
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:35
 	__( 'No Surveys', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:90
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:36
 	__( 'You currently have no Surveys. Click the button below to create your first Survey.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:37
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:38
 	__( 'Upgrade to Pro and Unlock:', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:39
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:40
 	__( 'All Question Types Like Star Ratings & NPS <span class="reg">&reg;</span>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:40
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:41
 	__( 'Comment Boxes for Even More Insights', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:41
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:42
 	__( 'Device Targeting for Desktop, Mobile, or Tablet', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:42
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:43
 	__( 'Schedule Feedback Forms', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:43
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:44
 	__( '20+ Premium Templates', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:44
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:45
 	__( 'Custom Survey Redirects', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:45
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:46
 	__( 'Totally Customizable Branding', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:46
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:47
 	__( 'Page, Post & Taxonomy Targeting', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:47
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:48
 	__( 'Priority Support', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:48
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:49
 	__( '...And much more!', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:50
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:51
 	__( '<b>Bonus:</b> UserFeedback Lite Users <b>Save 50%</b> off normal pricing', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:51
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:52
 	__( 'Use Coupon Code: <b>LiteUpgrade</b>', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:60
@@ -1157,6 +1143,7 @@ $generated_i18n_strings = array(
 	__( 'Theme Color', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:73
+	// Reference: src/utils/addons.js:9
 	__( 'Branding', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:74
@@ -1177,7 +1164,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:79
 	__( 'Display UserFeedback Logo', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:80
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:54
 	__( 'Start Survey Minimized', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetPro.vue:84
@@ -1192,13 +1179,13 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetLite.vue:100
 	__( 'Custom Logo', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:53
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:59
 	__( 'Minimized Survey', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetLite.vue:81
 	__( 'Please activate the Branding addon to access this feature. <a href="%s"><b>Activate Addon</b></a>', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetLite.vue:85
+	// Reference: src/modules/surveys/components/builder/SurveyThankYouMessageCard.vue:59
 	__( 'Please activate the Behavior addon to access this feature. <a href="%s"><b>Activate Addon</b></a>', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/settings/widget/UserFeedbackSettingsWidgetLite.vue:94
@@ -1264,21 +1251,20 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/components/settings/UserFeedbackSettingsBlurb.vue:34
 	__( '<b>Bonus:</b> UserFeedback Lite Users get <b class="has-text-success">50% off the regular price</b>, automatically applied at checkout.  ', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTargeting.vue:21
+	// Reference: src/utils/addons.js:13
 	__( 'Targeting', 'userfeedback-lite' ),
 
 	// Reference: src/utils/addons.js:15
 	__( 'Templates', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsBehavior.vue:21
+	// Reference: src/utils/addons.js:7
 	__( 'Behavior', 'userfeedback-lite' ),
 
 	// Reference: src/modules/post-ratings-upsell/components/PostRatingsPreview.vue:59
-	// Reference: src/plugins/addons/post-ratings/components/PostRatingsPreview.vue:59
 	__( 'Average rating 5/5. Vote count: 200', 'userfeedback-lite' ),
 
 	// Reference: src/modules/post-ratings-upsell/components/PostRatingsPreview.vue:66
-	// Reference: src/plugins/addons/post-ratings/components/PostRatingsPreview.vue:66
 	__( 'Average rating 5/5', 'userfeedback-lite' ),
 
 	// Reference: src/components/notices/UserFeedbackAiSummaryUpsell.vue:16
@@ -1432,7 +1418,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/growth-tools/GrowthToolsPage.vue:186
 	__( 'Learn how marketing pros increase traffic, revenue, and reduce costs with heatmaps.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:46
+	// Reference: src/modules/settings/views/growth-tools/GrowthToolsPage.vue:19
 	__( 'Upgrade Now', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/views/growth-tools/GrowthToolsPage.vue:194
@@ -1507,19 +1493,19 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/growth-tools/GrowthToolsPage.vue:97
 	__( 'The most popular WordPress form plugin, trusted by over 6 million websites. Easily create contact forms, payment forms, surveys and more.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/NpsSurveyTemplate.vue:33
+	// Reference: src/modules/results/components/NpsSurveyTemplate.vue:34
 	__( 'Promoter', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/NpsSurveyTemplate.vue:34
+	// Reference: src/modules/results/components/NpsSurveyTemplate.vue:35
 	__( 'Passive', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/NpsSurveyTemplate.vue:35
+	// Reference: src/modules/results/components/NpsSurveyTemplate.vue:36
 	__( 'Detractor', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/NpsSurveyTemplate.vue:36
+	// Reference: src/modules/results/components/NpsSurveyTemplate.vue:37
 	__( 'NPS Score', 'userfeedback-lite' ),
 
-	// Reference: src/modules/results/components/NpsSurveyTemplate.vue:39
+	// Reference: src/modules/results/components/NpsSurveyTemplate.vue:40
 	__( 'Search Comments', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/logic/PageLogic.vue:38
@@ -1633,10 +1619,9 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/views/builder/SurveyPreview.vue:23
 	__( 'Add the UserFeedback logo', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/growth-tools/Wrapper.vue:10
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:55
 	__( 'Traffic', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/views/growth-tools/Wrapper.vue:11
 	// Reference: src/modules/surveys/views/builder/SurveySetup.vue:189
 	__( 'Engagement', 'userfeedback-lite' ),
 
@@ -1670,6 +1655,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/components/welcome/UserFeedbackWelcomeFeatures.vue:26
 	__( 'Advanced Display Features', 'userfeedback-lite' ),
 
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:104
 	// Reference: src/modules/settings/components/welcome/UserFeedbackWelcomeUpgradeBanner.vue:10
 	__( 'Survey Scheduling', 'userfeedback-lite' ),
 
@@ -1712,6 +1698,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/components/builder/QuestionCard.vue:63
 	__( 'NPS', 'userfeedback-lite' ),
 
+	// Reference: src/modules/surveys/components/builder/QuestionCard.vue:91
 	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:62
 	__( 'Question Title', 'userfeedback-lite' ),
 
@@ -1727,13 +1714,13 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/components/builder/QuestionCard.vue:96
 	__( 'Are you sure you want to delete this question? <b>This cannot be undone</b>.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/QuestionCard.vue:97
+	// Reference: src/lib/components-plugin/components/modals/ActionModal.vue:53
 	__( 'Cancel', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/QuestionCard.vue:98
 	__( 'Yes, delete', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/store/builder.js:450
+	// Reference: src/modules/surveys/store/builder.js:452
 	__( 'The Survey can\'t be published: Some questions are missing options.', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyNotificationComingSoon.vue:10
@@ -1748,7 +1735,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyNotificationEmail.vue:22
 	__( 'joe@mail.com, karen@mail.com, abed@mail.com', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyNotificationEmail.vue:23
+	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabLogic.vue:35
 	__( 'Enable Conditional Logic', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyNotificationEmail.vue:24
@@ -1772,10 +1759,10 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/components/about/UserFeedbackAboutHeadingCard.vue:13
 	__( 'The Awesome Motive Team', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:51
+	// Reference: src/modules/settings/components/plugins/UserFeedbackPluginCrossSale.vue:25
 	__( 'Activate', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:52
+	// Reference: src/modules/settings/components/plugins/UserFeedbackPluginCrossSale.vue:28
 	__( 'Install Addon', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/components/plugins/UserFeedbackPluginCrossSale.vue:32
@@ -1835,7 +1822,7 @@ $generated_i18n_strings = array(
 	// Reference: src/lib/components-plugin/components/table/AdminTableNavigation.vue:28
 	__( 'Bulk Actions', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/views/UserFeedbackEmailSurveyResults.vue:74
+	// Reference: src/lib/components-plugin/components/table/AdminTableNavigation.vue:29
 	__( 'Apply', 'userfeedback-lite' ),
 
 	// Reference: src/lib/components-plugin/components/table/AdminTableNavigation.vue:30
@@ -1877,37 +1864,44 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/growth-tools/GrowthToolsContent.vue:16
 	__( 'Install Now', 'userfeedback-lite' ),
 
+	// Reference: src/modules/heatmap-preview/views/UserFeedbackHeatmapOverview.vue:10
 	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapOverview.vue:15
 	__( 'New Heatmap', 'userfeedback-lite' ),
 
+	// Reference: src/modules/heatmap-preview/views/UserFeedbackHeatmapOverview.vue:12
 	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapOverview.vue:17
 	__( 'No Heatmaps', 'userfeedback-lite' ),
 
+	// Reference: src/modules/heatmap-preview/views/UserFeedbackHeatmapOverview.vue:13
 	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapOverview.vue:18
 	__( 'You currently have no Heatmaps. Click the New Heatmaps button to create your first Heatmap.', 'userfeedback-lite' ),
 
+	// Reference: src/modules/heatmap-preview/views/UserFeedbackHeatmapOverview.vue:20
 	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapOverview.vue:25
 	__( 'Page Title', 'userfeedback-lite' ),
 
+	// Reference: src/modules/heatmap-preview/views/UserFeedbackHeatmapOverview.vue:25
 	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapOverview.vue:39
 	__( 'Page URL', 'userfeedback-lite' ),
 
+	// Reference: src/modules/heatmap-preview/views/UserFeedbackHeatmapOverview.vue:29
 	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapOverview.vue:43
 	__( 'Heatmaps Recorded', 'userfeedback-lite' ),
 
+	// Reference: src/modules/heatmap-preview/views/UserFeedbackHeatmapOverview.vue:9
 	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapOverview.vue:14
 	__( 'Heatmaps Overview', 'userfeedback-lite' ),
 
 	// Reference: src/lib/components-plugin/components/expandable-card/ExpandableCard.vue:28
 	__( 'Toggle', 'userfeedback-lite' ),
 
-	// Reference: src/lib/components-plugin/components/controls/IconChoiceOptionsCreator.vue:48
+	// Reference: src/lib/components-plugin/components/controls/ImageRadioOptionsCreator.vue:35
 	__( 'Possible Answers', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/question-types/QuestionRadioOrCheckbox.vue:31
+	// Reference: src/lib/components-plugin/components/controls/ImageRadioOptionsCreator.vue:36
 	__( 'Add Answer', 'userfeedback-lite' ),
 
-	// Reference: src/lib/components-plugin/components/controls/IconChoiceOptionsCreator.vue:50
+	// Reference: src/lib/components-plugin/components/controls/ImageRadioOptionsCreator.vue:37
 	__( 'Remove', 'userfeedback-lite' ),
 
 	// Reference: src/plugins/addons/post-ratings/views/UserFeedbackPostRatingsSettingsWrapper.vue:45
@@ -1925,61 +1919,61 @@ $generated_i18n_strings = array(
 	// Reference: src/lib/components-plugin/components/controls/ImageRadioOptionsCreator.vue:65
 	__( 'Use', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:28
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:32
 	__( 'Decide when the Survey will appear on the page.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:29
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:33
 	__( 'Immediately', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:30
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:34
 	__( 'After a delay of', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:31
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:35
 	__( 'seconds', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:32
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:36
 	__( 'When a user is about to abandon the page on Desktop', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:33
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:37
 	__( 'When a user scrolls halfway down the page', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:36
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:40
 	__( 'Decide how often the Survey will appear to visitors.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:37
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:41
 	__( 'Always, until UserFeedback survey is completed', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:38
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:42
 	__( 'Only one time', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:39
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:43
 	__( 'Always', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:42
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:48
 	__( 'Decide how long the Survey will appear on the designated pages.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:43
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:49
 	__( 'Indefinitely', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:44
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:50
 	__( 'Until', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:45
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:51
 	__( 'Month', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:46
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:52
 	__( 'Day', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:49
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:55
 	__( 'Survey widget will start minimized, instead of automatically opening to the first question when it’s Behavior settings are met.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:50
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:56
 	__( 'Display Timing', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:51
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:57
 	__( 'Display Length', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:52
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:58
 	__( 'Survey Run Time', 'userfeedback-lite' ),
 
 	// Reference: src/plugins/addons/behavior/components/GlobalBehaviorOptions.vue:16
@@ -1991,7 +1985,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/frontend/components/question-inputs/WidgetEmail.vue:15
 	__( 'First Name', 'userfeedback-lite' ),
 
-	// Reference: src/modules/frontend/components/question-inputs/WidgetText.vue:14
+	// Reference: src/modules/frontend/components/question-inputs/WidgetLongText.vue:14
 	__( 'Type your answer here...', 'userfeedback-lite' ),
 
 	// Reference: src/lib/components-plugin/components/controls/SearchSelect.vue:22
@@ -2006,16 +2000,18 @@ $generated_i18n_strings = array(
 	// Reference: src/lib/components-plugin/components/modals/ActionModal.vue:51
 	__( 'Modal title', 'userfeedback-lite' ),
 
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:66
 	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyPreview.vue:27
 	__( 'OK', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/views/builder/SurveyBuilderNav.vue:26
+	// Reference: src/modules/onboarding/components/UserFeedbackOnboardingNav.vue:20
 	__( 'Back', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/views/builder/SurveyBuilderNav.vue:27
 	__( 'Next Step: %s', 'userfeedback-lite' ),
 
 	// Reference: src/lib/components-plugin/components/controls/IconChoiceOptionsCreator.vue:53
+	// Reference: src/lib/components-plugin/components/modals/IconModal.vue:16
 	__( 'Choose Icon', 'userfeedback-lite' ),
 
 	// Reference: src/lib/components-plugin/components/modals/IconModal.vue:17
@@ -2068,6 +2064,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/components/welcome/UserFeedbackWelcomeTestimonials.vue:23
 	__( 'Testimonials', 'userfeedback-lite' ),
 
+	// Reference: src/modules/settings/components/welcome/UserFeedbackWelcomeFooter.vue:13
 	// Reference: src/modules/settings/components/welcome/UserFeedbackWelcomeHero.vue:11
 	__( 'Create Your First Survey', 'userfeedback-lite' ),
 
@@ -2080,28 +2077,29 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/components/welcome/UserFeedbackWelcomeHero.vue:25
 	__( 'Thank you for choosing UserFeedback - the most powerful and easy-to-use Survery builder on the market.', 'userfeedback-lite' ),
 
+	// Reference: src/modules/email-surveys-upsell/views/UserFeedbackEmailSurveyUpsell.vue:31
 	// Reference: src/modules/settings/components/welcome/UserFeedbackWelcomeFooter.vue:14
 	__( 'Upgrade to UserFeedback Pro', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTargeting.vue:23
 	__( 'Please activate the Targeting addon to access this feature.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:102
+	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:106
 	__( 'Installing MonsterInsights...', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:110
+	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:114
 	__( 'MonsterInsights has been installed successfully!', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:116
+	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:124
 	__( 'There was an error installing MonsterInsights', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:123
+	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:129
 	__( 'Installing ExactMetrics...', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:131
+	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:137
 	__( 'ExactMetrics has been installed successfully!', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:137
+	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:147
 	__( 'There was an error installing ExactMetrics', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:31
@@ -2134,16 +2132,16 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:62
 	__( 'MonsterInsights has been activated!', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:66
+	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:74
 	__( 'There was an error activating MonsterInsights', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:79
+	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:81
 	__( 'Activating ExactMetrics...', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:87
+	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:89
 	__( 'ExactMetrics has been activated!', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:91
+	// Reference: src/modules/surveys/components/builder/survey-settings/SurveySettingsTracking.vue:101
 	__( 'There was an error activating ExactMetrics', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/components/welcome/UserFeedbackWelcomeUpgradeBanner.vue:11
@@ -2203,14 +2201,10 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/components/builder/SurveyThankYouMessageCard.vue:49
 	__( 'Display Message', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/SurveyThankYouMessageCard.vue:50
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:187
-	// Reference: src/plugins/addons/heatmap/admin/components/CreateHeatmapModal.vue:22
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:188
 	__( 'Choose a Page', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/SurveyThankYouMessageCard.vue:51
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:188
-	// Reference: src/plugins/addons/heatmap/admin/components/CreateHeatmapModal.vue:23
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:189
 	__( 'Type a page name...', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/SurveyThankYouMessageCard.vue:54
@@ -2231,22 +2225,23 @@ $generated_i18n_strings = array(
 	// Reference: src/lib/components-plugin/components/controls/GoogleFontSelect.vue:64
 	__( 'Use Custom Font', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:126
+	// Reference: src/modules/addons/components/plugins/UserFeedbackInstallButton.vue:119
 	__( 'There was an error installing the addon', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:126
+	// Reference: src/modules/addons/components/plugins/UserFeedbackInstallButton.vue:119
 	__( 'There was an error installing the plugin', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:47
+	// Reference: src/modules/addons/components/plugins/UserFeedbackInstallButton.vue:43
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:29
 	__( 'Activating...', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:48
+	// Reference: src/modules/addons/components/plugins/UserFeedbackInstallButton.vue:44
 	__( 'Deactivating...', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:53
+	// Reference: src/modules/addons/components/plugins/UserFeedbackInstallButton.vue:49
 	__( 'Install Free Plugin', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/plugins/UserFeedbackInstallButton.vue:54
+	// Reference: src/modules/addons/components/plugins/UserFeedbackInstallButton.vue:50
 	__( 'Go to ', 'userfeedback-lite' ),
 
 	// Reference: src/lib/components-plugin/components/controls/IconChoiceOptionsCreator.vue:52
@@ -2324,7 +2319,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/onboarding/UserFeedbackOnboarding.vue:57
 	__( 'WP Mail SMTP', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:66
+	// Reference: src/modules/onboarding/UserFeedbackOnboarding.vue:60
 	__( 'All In One SEO Toolkit', 'userfeedback-lite' ),
 
 	// Reference: src/modules/onboarding/UserFeedbackOnboarding.vue:63
@@ -2351,7 +2346,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/components/builder/question-types/QuestionEmail.vue:12
 	__( 'Add a field to allow visitors to include their name alongside their email address.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/views/UserFeedbackEmailSurveyResults.vue:69
+	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapResult.vue:33
 	__( 'UTM Campaign', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:98
@@ -2405,34 +2400,34 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:109
 	__( 'You can upgrade to the Pro plan today and <b>save 50% off</b> (discount auto-applied).', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:21
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:29
 	__( 'UserFeedback Widget', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:28
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:33
 	__( 'Responses and Reporting', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:35
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:36
 	__( 'Google Analytics Integration', 'userfeedback-lite' ),
 
 	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:40
 	__( 'Email notifications integration', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:79
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:50
 	__( 'Survey Feedback Automations', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:92
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:55
 	__( 'Customizable Widget', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:101
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:60
 	__( 'Additional Question Types', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:110
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:65
 	__( 'Feedback Export and Full History', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:119
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:70
 	__( 'Advanced Page-Level Targeting', 'userfeedback-lite' ),
 
-	// Reference: src/modules/onboarding/components/steps/OnboardingStepFeatures.vue:128
+	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:75
 	__( '20+ Templates', 'userfeedback-lite' ),
 
 	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:86
@@ -2457,6 +2452,7 @@ $generated_i18n_strings = array(
 	__( 'Page Level Targeting', 'userfeedback-lite' ),
 
 	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:98
+	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsWrapper.vue:28
 	__( 'Heatmaps', 'userfeedback-lite' ),
 
 	// Reference: src/modules/onboarding/components/steps/OnboardingStepInstallComplete.vue:99
@@ -2582,19 +2578,19 @@ $generated_i18n_strings = array(
 	// Reference: src/plugins/addons/heatmap/admin/components/CreateHeatmapModal.vue:21
 	__( 'Create a New Heatmap', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:120
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:121
 	__( 'Less than', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:81
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:82
 	__( 'Contains', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:85
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:86
 	__( 'Does not contain', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:89
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:90
 	__( 'Starts with', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:93
+	// Reference: src/modules/surveys/components/logic/conditional-redirect/ConditionalRedirectLogicRow.vue:94
 	__( 'Ends with', 'userfeedback-lite' ),
 
 	// Reference: src/modules/onboarding/components/UserFeedbackInstallItem.vue:34
@@ -2642,13 +2638,13 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsHeatmaps.vue:44
 	__( 'Automated heatmap deletion is available exclusively to Elite plan users. Upgrade to Elite to access this feature and other advanced capabilities.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:19
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:20
 	__( 'Improves email deliverability in WordPress.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/views/UserFeedbackEmailSurveyResults.vue:71
+	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapResult.vue:34
 	__( 'UTM Source', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/views/UserFeedbackEmailSurveyResults.vue:70
+	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapResult.vue:35
 	__( 'UTM Medium', 'userfeedback-lite' ),
 
 	// Reference: src/plugins/addons/heatmap/admin/views/UserFeedbackHeatmapResult.vue:47
@@ -2669,37 +2665,41 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/components/builder/google-drive/GoogleDriveIntegration.vue:25
 	__( 'Connect to Google Drive', 'userfeedback-lite' ),
 
+	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:24
 	// Reference: src/modules/surveys/components/builder/google-drive/GoogleDriveIntegration.vue:26
 	__( 'Google Drive', 'userfeedback-lite' ),
 
+	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:33
 	// Reference: src/modules/surveys/components/builder/google-drive/GoogleDriveIntegration.vue:28
 	__( 'Save all your survey data to Google Drive automatically! Please install the Google Drive addon to unlock all the awesome features.', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/google-drive/GoogleDriveIntegration.vue:29
 	__( 'We\'re sorry, Google Drive is not available on your plan. Please upgrade to the pro plan to unlock all these awesome features.', 'userfeedback-lite' ),
 
+	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:82
 	// Reference: src/modules/surveys/components/builder/google-drive/GoogleDriveIntegration.vue:82
 	__( 'Failed to initiate Google Drive authentication. Please try again.', 'userfeedback-lite' ),
 
+	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:89
 	// Reference: src/modules/surveys/components/builder/google-drive/GoogleDriveIntegration.vue:88
 	__( 'An error occurred while connecting to Google Drive. Please try again.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/UserFeedbackAddons.vue:49
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:50
 	__( 'Thanks for your interest in UserFeedback Pro', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/UserFeedbackAddons.vue:51
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:52
 	__( 'If you have any questions or issues just %slet us know%s', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/UserFeedbackAddons.vue:56
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:57
 	__( 'After purchasing a license, just %senter your license key on the UserFeedback Settings page%s. This will let your site automatically upgrade to UserFeedback Pro! (Don\'t worry all your surveys and settings will be preserved)', 'userfeedback-lite' ),
 
-	// Reference: src/modules/addons/UserFeedbackAddons.vue:61
+	// Reference: src/modules/addons/UserFeedbackAddons.vue:62
 	__( 'Check out %sour documentation%s for step-by-step instructions.', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:113
 	__( 'An error occurred while disconnecting from Google Drive. Please try again.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:168
+	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:193
 	__( 'Failed to remove Google Drive folder connection. Please try again.', 'userfeedback-lite' ),
 
 	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:25
@@ -2732,8 +2732,8 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:36
 	__( 'Remove Folder Connection', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:36
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:36
+	// Reference: src/modules/surveys/store/builder.js:333
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:51
 	__( 'Unnamed Webhook', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/views/builder/SurveySetup.vue:107
@@ -2763,16 +2763,16 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/views/builder/SurveySetup.vue:191
 	__( 'Ecommerce', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhooks.vue:23
+	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhooks.vue:23
 	__( 'Send Responses to a Webhook (Slack, Zapier, etc.)', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhooks.vue:24
+	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhooks.vue:24
 	__( 'Add New Webhook', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhooks.vue:26
+	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhooks.vue:26
 	__( 'Send your survey responses to a webhook (Ex. Slack) automatically! Please install the Webhooks addon to unlock all the awesome features.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhooks.vue:27
+	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhooks.vue:27
 	__( 'We\'re sorry, Webhooks is not available on your plan. Please upgrade to the Pro plan to unlock all these awesome features.', 'userfeedback-lite' ),
 
 	// Reference: src/utils/addons.js:25
@@ -2788,131 +2788,100 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/surveys/components/MasonryTemplateGrid.vue:43
 	__( 'Utilize the power of pre-made templates. Please install the %s addon to unlock this template.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:37
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:37
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:52
 	__( 'Request URL', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:38
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:38
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:53
 	__( 'Request Method', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:39
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:39
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:54
 	__( 'Request Format', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:40
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:40
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:55
 	__( 'Secret', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:41
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:41
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:56
 	__( 'Request headers', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:42
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:42
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:57
 	__( 'Request Body', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:43
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:43
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:58
 	__( 'Enter a Request URL...', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:44
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:44
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:59
 	__( 'Add a secret value...', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:45
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:45
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:60
 	__( 'Enter a parameter', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:46
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:46
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:61
 	__( 'Enter a value', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:47
+	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:62
 	__( 'Select Parameters', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:48
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:47
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:62
 	__( 'Test Webhook', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:50
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:49
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:64
 	__( 'Enter webhook name', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:51
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:50
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:65
 	__( 'Webhook test sent successfully!', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:53
 	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:52
 	__( 'GET', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:54
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:53
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:68
 	__( 'POST', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:55
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:54
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:69
 	__( 'PUT', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:56
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:55
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:70
 	__( 'PATCH', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:57
 	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:56
 	__( 'DELETE', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:60
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:59
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:73
 	__( 'JSON', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:61
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:60
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:74
 	__( 'XML', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:62
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:61
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:75
 	__( 'FORM', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:65
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:64
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:78
 	__( 'Are you sure', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:66
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:65
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:79
 	__( 'You would like to delete this webhook?', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:67
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:66
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:80
 	__( 'No, Cancel', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:68
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:67
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:81
 	__( 'Yes, Delete', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:71
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:70
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:84
 	__( 'Enter the URL to be used in the webhook request.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:72
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:71
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:85
 	__( 'Select the HTTP method used for the webhook request.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:73
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:72
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:86
 	__( 'Select the format for the webhook request.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:74
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:73
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:87
 	__( 'The secret key is used to generate a hash of the delivered webhook and provided in the request headers.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:75
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:74
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:88
 	__( 'Enter the headers to be used in the webhook request.', 'userfeedback-lite' ),
 
-	// Reference: src/modules/surveys/components/builder/survey-notifications/SurveyWebhookSettings.vue:76
-	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:75
+	// Reference: src/plugins/addons/email-surveys/components/EmailSurveyWebhookSettings.vue:89
 	__( 'Enter the body to be used in the webhook request.', 'userfeedback-lite' ),
 
 	// Reference: src/lib/components-plugin/components/modals/UpgradeToPro.vue:64
@@ -3012,7 +2981,6 @@ $generated_i18n_strings = array(
 	__( 'Utilize the power of advanced question types. Please install the %s addon to unlock this feature.', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/components/builder/question-card-tabs/QuestionTabMain.vue:71
-	// Reference: src/modules/surveys/views/builder/SurveyQuestions.vue:43
 	__( 'Utilize the power of advanced question types. Please install the Question Types addon to unlock this feature.', 'userfeedback-lite' ),
 
 	// Reference: src/modules/surveys/views/builder/SurveyQuestions.vue:126
@@ -3144,7 +3112,7 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/email-surveys-upsell/views/UserFeedbackEmailSurveyUpsell.vue:75
 	__( 'Failed to install and activate the addon. Please try again.', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/email-surveys/routes.js:19
+	// Reference: src/modules/email-surveys-upsell/routes.js:12
 	__( 'Email Surveys', 'userfeedback-lite' ),
 
 	// Reference: src/plugins/addons/email-surveys/routes.js:35
@@ -3342,14 +3310,141 @@ $generated_i18n_strings = array(
 	// Reference: src/modules/results/views/UserFeedbackSingleResponse.vue:45
 	__( 'Response Not Found', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/question-types/components/admin/builder/question-card-tabs/QuestionTabSettings.vue:95
+	// Reference: src/plugins/addons/question-types/components/admin/builder/question-card-tabs/QuestionTabSettings.vue:39
 	__( 'Comment Box Display Logic', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/question-types/components/admin/builder/question-card-tabs/QuestionTabSettings.vue:96
+	// Reference: src/plugins/addons/question-types/components/admin/builder/question-card-tabs/QuestionTabSettings.vue:40
 	__( 'Show comment box for options:', 'userfeedback-lite' ),
 
-	// Reference: src/plugins/addons/question-types/components/admin/builder/question-card-tabs/QuestionTabSettings.vue:97
+	// Reference: src/plugins/addons/question-types/components/admin/builder/question-card-tabs/QuestionTabSettings.vue:41
 	__( 'Keep blank to show comment box on all options.', 'userfeedback-lite' ),
+
+	// Reference: src/modules/addons/api/addons.js:104
+	__( 'Could Not Activate Addon', 'userfeedback-lite' ),
+
+	// Reference: src/modules/addons/api/addons.js:81
+	__( 'Could Not Install Addon', 'userfeedback-lite' ),
+
+	// Reference: src/api/ajax.js:22
+	/* Translators: %1$s is the HTTP status code, %2$s the HTTP status text. */
+	__( 'Request failed. Error: %1$s, %2$s', 'userfeedback-lite' ),
+
+	// Reference: src/api/ajax.js:60
+	__( 'The request could not be prepared.', 'userfeedback-lite' ),
+
+	// Reference: src/api/ajax.js:78
+	__( 'The server returned an unexpected response.', 'userfeedback-lite' ),
+
+	// Reference: src/api/ajax.js:84
+	__( 'You appear to be offline.', 'userfeedback-lite' ),
+
+	// Reference: src/modules/addons/components/plugins/UserFeedbackInstallButton.vue:152
+	__( 'There was an error activating the addon', 'userfeedback-lite' ),
+
+	// Reference: src/modules/addons/components/plugins/UserFeedbackInstallButton.vue:153
+	__( 'There was an error activating the plugin', 'userfeedback-lite' ),
+
+	// Reference: src/modules/addons/components/plugins/UserFeedbackInstallButton.vue:171
+	__( 'There was an error deactivating the addon', 'userfeedback-lite' ),
+
+	// Reference: src/modules/addons/components/plugins/UserFeedbackInstallButton.vue:172
+	__( 'There was an error deactivating the plugin', 'userfeedback-lite' ),
+
+	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:187
+	__( 'There was an error deactivating your license', 'userfeedback-lite' ),
+
+	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:238
+	__( 'There was an error unlocking UserFeedback PRO', 'userfeedback-lite' ),
+
+	// Reference: src/modules/settings/views/settings/UserFeedbackSettingsGeneral.vue:256
+	__( 'Something went wrong. Please try again.', 'userfeedback-lite' ),
+
+	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:128
+	__( 'Could not open the folder picker. Please try again.', 'userfeedback-lite' ),
+
+	// Reference: src/modules/settings/components/settings/GoogleDriveIntegrationCard.vue:162
+	__( 'Could not save the selected folder. Please try again.', 'userfeedback-lite' ),
+
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:35
+	__( 'Installing WP Mail SMTP...', 'userfeedback-lite' ),
+
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:36
+	__( 'WP Mail SMTP has been installed and activated!', 'userfeedback-lite' ),
+
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:37
+	__( 'Activating WP Mail SMTP...', 'userfeedback-lite' ),
+
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:38
+	__( 'WP Mail SMTP has been activated!', 'userfeedback-lite' ),
+
+	// Reference: src/modules/smtp/UserFeedbackSmtp.vue:39
+	__( 'There was an error setting up WP Mail SMTP.', 'userfeedback-lite' ),
+
+	// Reference: src/components/quick-links/UserFeedbackQuickLinks.vue:14
+	__( 'See Quick Links', 'userfeedback-lite' ),
+
+	// Reference: src/components/quick-links/UserFeedbackQuickLinks.vue:15
+	__( 'Suggest a Feature', 'userfeedback-lite' ),
+
+	// Reference: src/components/quick-links/UserFeedbackQuickLinks.vue:16
+	__( 'Join Our Community', 'userfeedback-lite' ),
+
+	// Reference: src/components/quick-links/UserFeedbackQuickLinks.vue:17
+	__( 'Support & Docs', 'userfeedback-lite' ),
+
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:102
+	__( 'Survey will <b>launch once every %d days</b>, whether or not the visitor responded', 'userfeedback-lite' ),
+
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:64
+	__( 'Survey will only launch for <b>returning visitors whose first visit was at least %d days ago</b>', 'userfeedback-lite' ),
+
+	// Reference: src/modules/surveys/views/builder/SurveyPublish.vue:73
+	__( 'Survey will launch for <b>%d%% of visitors</b>', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:44
+	__( 'Once every', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/behavior/components/SurveyBehaviorOptions.vue:45
+	__( 'days, whether or not the visitor responded', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:49
+	__( 'Visitors', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:50
+	__( 'Choose whether the Survey appears to everyone, or only to visitors who have been to your site before. Visits are counted per browser, starting from the first page they view with this Survey active.', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:51
+	__( 'All visitors', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:52
+	__( 'Only returning visitors whose first visit was at least', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:53
+	__( 'days ago', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:54
+	__( 'Returning Visitor Targeting', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:56
+	__( 'Choose how much of your traffic sees the Survey. Each visitor is sorted in or out once, so they get the same result on every page.', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:57
+	__( 'All traffic', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:58
+	__( 'Show to', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:59
+	__( '% of visitors', 'userfeedback-lite' ),
+
+	// Reference: src/plugins/addons/targeting/components/admin/SurveyTargetingOptions.vue:60
+	__( 'Traffic Percentage', 'userfeedback-lite' ),
+
+	// Reference: src/modules/frontend/UserFeedbackWidget.vue:144
+	__( 'Sorry, we couldn\'t send your response. Please try again.', 'userfeedback-lite' ),
+
+	// Reference: src/modules/surveys/views/UserFeedbackSurveysIndex.vue:403
+	__( 'The survey could not be duplicated.', 'userfeedback-lite' ),
 
 	// Reference: node_modules/@wordpress/i18n/build-module/create-i18n.js:356
 	_x( 'ltr', 'text direction', 'userfeedback-lite' )

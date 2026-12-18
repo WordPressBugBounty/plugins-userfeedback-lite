@@ -136,6 +136,11 @@ class UserFeedback_Review {
 	public function review_dismiss() {
 		check_ajax_referer( 'userfeedback_review_nonce', 'nonce' );
 
+		// Same gate as review_request(), which shows the notice.
+		if ( ! is_super_admin() ) {
+			wp_send_json_error( null, 403 );
+		}
+
 		$review = get_option( 'userfeedback_review', array() );
 
 		if ( isset( $_POST['review_later'] ) && "true" === $_POST['review_later'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Compared as string equality only.

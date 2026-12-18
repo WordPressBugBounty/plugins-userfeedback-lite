@@ -210,12 +210,12 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 							<tbody>
 							  <tr>
 								<td align="left" style="font-size:0px;padding:10px 25px;padding-right:0;padding-bottom:10px;padding-left:0;word-break:break-word;">
-								  <div style="background-color: #fff; font-family: Helvetica,Arial,sans-serif; line-height: 1; text-align: left; color: #676767; font-size: 14px;"><?php echo esc_html( $title ); ?></div>
+								  <div style="background-color: #fff; font-family: Helvetica,Arial,sans-serif; line-height: 1; text-align: left; color: #676767; font-size: 14px;"><?php echo wp_kses( $title, array( 'b' => array() ) ); ?></div>
 								</td>
 							  </tr>
 							  <tr>
 								<td align="left" style="font-size:0px;padding:10px 25px;padding-right:0;padding-bottom:0;padding-left:0;word-break:break-word;">
-								  <div style="background-color: #fff; font-family: Helvetica,Arial,sans-serif; line-height: 1; text-align: left; color: #676767; font-size: 14px;"><?php echo esc_html($description); ?></div>
+								  <div style="background-color: #fff; font-family: Helvetica,Arial,sans-serif; line-height: 1; text-align: left; color: #676767; font-size: 14px;"><?php echo wp_kses( $description, array( 'b' => array(), 'a' => array( 'href' => array() ) ) ); ?></div>
 								</td>
 							  </tr>
 							</tbody>
@@ -248,7 +248,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 							  </tr>
 							  <tr>
 								<td align="left" style="font-size:0px;padding:10px 25px;padding-right:0;padding-bottom:0;padding-left:0;word-break:break-word;">
-								  <div style="background-color: #fff; font-family: Helvetica,Arial,sans-serif; line-height: 1; text-align: left; color: #676767; font-size: 14px;"><?php echo esc_html( $answer['value'] ); ?></div>
+								  <div style="background-color: #fff; font-family: Helvetica,Arial,sans-serif; line-height: 1; text-align: left; color: #676767; font-size: 14px;"><?php echo wp_kses_post( $answer['value'] ); ?></div>
 								</td>
 							  </tr>
 							</tbody>

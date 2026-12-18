@@ -32,6 +32,27 @@ class UserFeedback_Survey extends UserFeedback_DB {
 
 	/**
 	 * @inheritdoc
+	 *
+	 * The thank-you message is the one survey field that keeps markup, and the
+	 * admin previews render it as HTML. Saves already limit it to a small tag
+	 * set, but a survey saved before that check can hold any markup, so clean
+	 * it on every read too. This covers the REST reads and duplicate_survey().
+	 */
+	public function cast_entity_attributes( $item ) {
+		$survey = parent::cast_entity_attributes( $item );
+
+		if ( isset( $survey->settings->thank_you ) && is_object( $survey->settings->thank_you )
+			&& property_exists( $survey->settings->thank_you, 'message' ) ) {
+			$survey->settings->thank_you->message = is_string( $survey->settings->thank_you->message )
+				? wp_kses( $survey->settings->thank_you->message, userfeedback_get_thank_you_allowed_html() )
+				: '';
+		}
+
+		return $survey;
+	}
+
+	/**
+	 * @inheritdoc
 	 */
 	public static function find( $id ) {
 		return self::where(

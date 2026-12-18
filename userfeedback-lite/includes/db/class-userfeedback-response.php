@@ -47,9 +47,23 @@ class UserFeedback_Response extends UserFeedback_DB {
 	public function cast_entity_attributes( $item ) {
 		$response = parent::cast_entity_attributes( $item );
 
+		// property_exists, not isset: a stored NULL (a visitor can leave the field out)
+		// must get the default too, or the results screens fail on that row.
+		if ( property_exists( $response, 'page_submitted' ) && ! is_object( $response->page_submitted ) ) {
+			// A malformed stored value must not make every read of this survey fatal.
+			$response->page_submitted = (object) array(
+				'id'   => 0,
+				'name' => '',
+			);
+		}
+
 		if ( isset( $response->page_submitted ) ) {
+			if ( ! isset( $response->page_submitted->id ) ) {
+				$response->page_submitted->id = 0;
+			}
+
 			$response->page_submitted->url =
-				'publish' === get_post_status( $response->page_submitted->id )
+				! empty( $response->page_submitted->id ) && 'publish' === get_post_status( $response->page_submitted->id )
 					? get_permalink( $response->page_submitted->id )
 					: null;
 		}

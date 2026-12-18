@@ -225,6 +225,15 @@ function userfeedback_ajax_install_addon() {
 		$download_url = esc_url_raw(
 			filter_input( INPUT_POST, 'plugin', FILTER_SANITIZE_URL )
 		);
+
+		if ( ! userfeedback_is_trusted_addon_url( $download_url ) ) {
+			wp_send_json(
+				array(
+					'error' => esc_html__( 'Invalid add-on package.', 'userfeedback-lite' ),
+				)
+			);
+		}
+
 		global $hook_suffix;
 
 		// Set the current screen to avoid undefined notices.
@@ -268,6 +277,8 @@ function userfeedback_ajax_install_addon() {
 		wp_cache_flush();
 		if ( $installer->plugin_info() ) {
 			$plugin_basename = $installer->plugin_info();
+			// Install only: credit it now in case the user activates it elsewhere.
+			userfeedback_record_wp_mail_smtp_source( $plugin_basename );
 			wp_send_json_success( array( 'plugin' => $plugin_basename ) );
 			wp_die();
 		}
@@ -300,6 +311,8 @@ function userfeedback_ajax_activate_addon() {
 	// Activate the addon.
 	$post_data = $_POST;
 	if ( isset( $post_data['plugin'] ) ) {
+		userfeedback_record_wp_mail_smtp_source( $post_data['plugin'] );
+
 		if ( isset( $post_data['isnetwork'] ) && $post_data['isnetwork'] ) {
 			$activate = activate_plugin( $post_data['plugin'], null, true );
 		} else {
@@ -440,7 +453,7 @@ function userfeedback_parse_addon( $installed_plugins, $addons_type, $addon, $sl
 			$active = is_plugin_active( $plugin_basename );
 		}
 	}
-	if ( empty( $addon->url ) ) {
+	if ( empty( $addon->url ) || ! userfeedback_is_trusted_addon_url( $addon->url ) ) {
 		$addon->url = '';
 	}
 

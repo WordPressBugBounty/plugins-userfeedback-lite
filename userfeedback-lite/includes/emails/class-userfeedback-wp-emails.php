@@ -335,6 +335,8 @@ class UserFeedback_WP_Emails {
 			$body    = $this->get_template_part( 'body', $this->get_template(), true );
 			$body    = wp_strip_all_tags( $body );
 			$message = str_replace( '{email}', $message, $body );
+			// A text/plain body is not parsed as markup, so decode the templates' entities here only.
+			$message = userfeedback_decode_string( $message );
 
 			return apply_filters( 'userfeedback_email_message', $message, $this );
 		}

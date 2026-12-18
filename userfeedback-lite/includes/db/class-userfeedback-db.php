@@ -675,19 +675,33 @@ abstract class UserFeedback_DB {
 
 		foreach ( $columns as $column ) {
 
+			if ( ! is_string( $column ) ) {
+				continue;
+			}
+
 			$column_data    = explode( '.', $column );
-			$full_column    = $column;
 			$has_table_name = count( $column_data ) > 1;
 
+			if ( count( $column_data ) > 2 ) {
+				continue;
+			}
+
 			if ( $has_table_name ) {
+				// Rebuild the qualified name from validated parts only.
+				if ( ! preg_match( '/^[A-Za-z0-9_]+\z/', $column_data[0] ) ) {
+					continue;
+				}
 				$column = $column_data[1];
 			}
+
+			$full_column = $has_table_name ? $column_data[0] . '.' . $column : $column;
 
 			if ( $column === '*' || $column === $this->primary_key || $column === 'count' ) {
 				$has_primary = true;
 			}
 
-			if ( in_array( $column, $this->get_columns() ) ) {
+			// Keep only a plain identifier that is one of the model's own columns.
+			if ( preg_match( '/^[A-Za-z0-9_]+\z/', $column ) && in_array( $column, $this->get_columns(), true ) ) {
 				$applicable_columns[] = $has_table_name ? $full_column : $column;
 			}
 		}

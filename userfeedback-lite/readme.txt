@@ -3,8 +3,8 @@ Contributors: chriscct7, smub
 Donate link: http://www.wpbeginner.com/wpbeginner-needs-your-help/
 Tags: analytics,feedback,surveys,user feedback, website feedback,heatmaps
 Requires at least: 5.9.0
-Tested Up To: 7.0
-Stable tag: 1.12.0
+Tested Up To: 7.2
+Stable tag: 1.13.0
 Requires PHP: 5.6
 License: GPL v3
 
@@ -119,6 +119,24 @@ For documentation, tutorials, FAQ and videos check out: [UserFeedback Documentat
 4. Want more features? <a href=href="https://www.userFeedback.com/?utm_source=wprepo&utm_medium=link&utm_campaign=lite" rel="friend" title="UserFeedback">Purchase UserFeedback Pro</a>!
 
 == Changelog ==
+= 1.13.0: December 14, 2026 =
+- New: A Quick Links menu in the corner of every UserFeedback admin screen gives you one-click access to support and docs, the community, and feature suggestions.
+- New: You can now show a survey only to returning visitors whose first visit was at least a set number of days ago.
+- New: You can now show a survey to a percentage of your visitors. Each visitor gets the same result on every page.
+- New: A new "Once every" display length shows a survey again after a set number of days, whether or not the visitor responded last time.
+- Fixed: UserFeedback Lite no longer applies Pro-only survey settings, such as device type, "Only one time" and end dates, after a site moves from Pro to Lite.
+- Fixed: The message text in pop-up alerts in the admin is now the same size as the alert title.
+- Fixed: Net Promoter Score questions now use the standard 0-10 scale instead of 1-10, on both new and existing surveys. Your question wording isn't changed, so if an existing question says "1-10", you may want to change it to "0-10".
+- Fixed: A score of 0 is now saved and counted in the correct group on the NPS report and chart, instead of being treated as a skipped answer.
+- Fixed: A score of 0 now appears correctly in response notification emails, webhooks and AI survey summaries.
+- Fixed: Conditional redirect rules that target a score of 0 are no longer lost when you reopen the survey builder.
+- Fixed: The "Open Setup Wizard" button on the SMTP page no longer leads to a permission error before WP Mail SMTP is installed and active.
+- Fixed: You can now activate WP Mail SMTP from the SMTP page when it is installed but deactivated.
+- Fixed: The comment box display logic can now target a Net Promoter Score of 0.
+- Fixed: AI survey summaries now use the new UserFeedback summary service.
+- Security: Hardened UserFeedback and its add-ons against a set of issues found in a security audit.
+- Security: Admin screens now refuse to send a request when a link contains an invalid survey ID.
+
 = 1.12.0: September 16, 2026 =
 - New: You can now show the comment box only when specific answers are selected.
 - New: You can now customize the low and high score labels on Net Promoter Score questions.

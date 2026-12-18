@@ -119,7 +119,8 @@ class UserFeedback_Email_Summaries {
 		$content = $emails->build_email();
 
 		if ( ! $this->is_enabled_html_template() ) {
-			$content = wpautop( $content );
+			// The plain-text body is decoded for the mail client; escape it for this HTML page.
+			$content = wpautop( esc_html( $content ) );
 		}
 
 		echo $content; // phpcs:ignore
